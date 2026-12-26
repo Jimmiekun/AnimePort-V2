@@ -9,9 +9,9 @@ import { Reveal } from "@/components/shared/Reveal";
 import { ThemeScope } from "@/components/shared/ThemeScope";
 
 const IMG = {
-  portrait: "/images/ayanokoji/gaze-portrait-1600.webp",
-  eye: "/images/ayanokoji/eye-1800.webp",
-  mask: "/images/ayanokoji/mask-720.webp",
+  portrait: "/images/artwork/ayanokoji.svg",
+  eye: "/images/artwork/ayanokoji.svg",
+  mask: "/images/artwork/ayanokoji.svg",
 } as const;
 
 const PAD = "px-5 sm:px-10 lg:px-[6vw]";
@@ -35,7 +35,7 @@ function Hero() {
     <section className="grain relative isolate min-h-svh">
       <PortraitStage
         src={IMG.portrait}
-        alt="Anime character with brown hair and red eyes, head lowered, staring at the viewer in front of a crimson curtain"
+        alt="Original crimson and charcoal cinematic artwork for the Ayanokoji environment"
         sizes="(min-width: 1024px) 66vw, 100vw"
         objectPosition="50% 28%"
         priority
@@ -53,7 +53,7 @@ function Hero() {
       >
         <Reveal className="mb-5 flex items-center gap-3 text-sm text-muted">
           <span className="h-px w-10 bg-accent" aria-hidden="true" />
-          Personnel file
+          {profile.role} · Personnel file
         </Reveal>
 
         <MaskedHeading
@@ -110,7 +110,7 @@ function Profile() {
             <i />
             <Image
               src={IMG.mask}
-              alt="Red-lit anime character holding a cracked white mask beside one half of their face"
+              alt="Original abstract crimson evidence artwork for the Ayanokoji profile"
               fill
               sizes="(min-width: 1024px) 420px, 80vw"
               className="object-cover"

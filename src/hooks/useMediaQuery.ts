@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useVisualSettings } from "@/hooks/useVisualSettings";
 
 export function useMediaQuery(query: string, serverDefault = false): boolean {
   return useSyncExternalStore(
@@ -15,5 +16,7 @@ export function useMediaQuery(query: string, serverDefault = false): boolean {
 }
 
 export function useReducedMotion(): boolean {
-  return useMediaQuery("(prefers-reduced-motion: reduce)");
+  const systemReduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const settings = useVisualSettings();
+  return systemReduced || settings.motion === "reduced";
 }

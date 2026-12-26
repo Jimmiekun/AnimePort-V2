@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1600" role="img" aria-labelledby="title desc">
+  <title id="title">Ayanokoji cinematic environment</title>
+  <desc id="desc">Original abstract crimson and charcoal artwork with folded light, fine evidence lines and atmospheric depth.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#040203"/>
+      <stop offset=".55" stop-color="#100608"/>
+      <stop offset="1" stop-color="#25090d"/>
+    </linearGradient>
+    <radialGradient id="redlight" cx=".68" cy=".33" r=".62">
+      <stop offset="0" stop-color="#c92d40" stop-opacity=".72"/>
+      <stop offset=".42" stop-color="#75101e" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#080304" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#090304"/>
+      <stop offset=".45" stop-color="#781421"/>
+      <stop offset=".54" stop-color="#33090e"/>
+      <stop offset="1" stop-color="#080304"/>
+    </linearGradient>
+    <pattern id="grid" width="90" height="90" patternUnits="userSpaceOnUse">
+      <path d="M90 0H0V90" fill="none" stroke="#f1c9c9" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="2400" height="1600" fill="url(#bg)"/>
+  <rect width="2400" height="1600" fill="url(#redlight)"/>
+  <path d="M1440-80h980v1760h-310c-70-320-170-585-300-795-135-219-258-541-370-965Z" fill="url(#curtain)" opacity=".74"/>
+  <path d="M1650-40c98 430 217 743 360 947 122 174 205 388 250 643" fill="none" stroke="#ef5867" stroke-opacity=".18" stroke-width="6"/>
+  <path d="M1940-40c88 422 185 736 291 941 91 176 158 390 201 649" fill="none" stroke="#f4c6c8" stroke-opacity=".08" stroke-width="3"/>
+  <rect width="2400" height="1600" fill="url(#grid)"/>
+  <g fill="none" stroke="#f1c9c9" stroke-opacity=".13">
+    <path d="M165 210h360v360H165z"/>
+    <path d="M205 250h280v280H205z"/>
+    <path d="M1830 1080h330v330h-330z"/>
+  </g>
+  <circle cx="460" cy="430" r="5" fill="#ec3b4d"/>
+  <circle cx="2020" cy="1240" r="5" fill="#ec3b4d"/>
+</svg>

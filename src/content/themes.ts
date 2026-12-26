@@ -15,6 +15,16 @@ export interface Palette {
   strong: string; // fills / blocks
   onStrong: string; // text on top of `strong`
   line: string; // hairlines
+  surface: string; // translucent raised surface
+  surfaceStrong: string; // stronger raised surface
+  contrastMuted: string; // muted text in enhanced contrast mode
+}
+
+export interface ParticleSettings {
+  density: number;
+  speed: number;
+  size: number;
+  opacity: number;
 }
 
 export interface CharacterTheme {
@@ -26,6 +36,7 @@ export interface CharacterTheme {
   scheme: "dark" | "light";
   palette: Palette;
   fonts: { display: string; body: string };
+  ambient: ParticleSettings;
 }
 
 const BODY = '"Instrument Sans Variable", "Segoe UI", system-ui, sans-serif';
@@ -47,11 +58,15 @@ export const themes: Record<CharacterId, CharacterTheme> = {
       strong: "#b3122a",
       onStrong: "#ffffff",
       line: "rgba(236, 228, 225, 0.16)",
+      surface: "rgba(20, 8, 10, 0.72)",
+      surfaceStrong: "rgba(32, 12, 15, 0.88)",
+      contrastMuted: "#d7caca",
     },
     fonts: {
       display: '"Big Shoulders Display Variable", "Arial Narrow", Impact, sans-serif',
       body: BODY,
     },
+    ambient: { density: 18, speed: 0.16, size: 1.25, opacity: 0.34 },
   },
   megumi: {
     id: "megumi",
@@ -69,8 +84,12 @@ export const themes: Record<CharacterId, CharacterTheme> = {
       strong: "#2446a8",
       onStrong: "#ffffff",
       line: "rgba(223, 230, 245, 0.14)",
+      surface: "rgba(12, 18, 38, 0.72)",
+      surfaceStrong: "rgba(15, 26, 52, 0.88)",
+      contrastMuted: "#c8d3ed",
     },
     fonts: { display: '"Segoe UI", system-ui, sans-serif', body: BODY },
+    ambient: { density: 24, speed: 0.14, size: 1.4, opacity: 0.28 },
   },
   aizen: {
     id: "aizen",
@@ -88,8 +107,12 @@ export const themes: Record<CharacterId, CharacterTheme> = {
       strong: "#1d5bcb",
       onStrong: "#ffffff",
       line: "rgba(14, 27, 51, 0.16)",
+      surface: "rgba(228, 235, 246, 0.72)",
+      surfaceStrong: "rgba(240, 244, 250, 0.88)",
+      contrastMuted: "#354864",
     },
     fonts: { display: 'Georgia, "Times New Roman", serif', body: BODY },
+    ambient: { density: 14, speed: 0.11, size: 1.1, opacity: 0.22 },
   },
   maki: {
     id: "maki",
@@ -107,8 +130,12 @@ export const themes: Record<CharacterId, CharacterTheme> = {
       strong: "#1d7a44",
       onStrong: "#ffffff",
       line: "rgba(228, 239, 230, 0.16)",
+      surface: "rgba(13, 24, 17, 0.72)",
+      surfaceStrong: "rgba(18, 32, 23, 0.88)",
+      contrastMuted: "#c6d8ca",
     },
     fonts: { display: 'Impact, "Arial Narrow", sans-serif', body: BODY },
+    ambient: { density: 20, speed: 0.15, size: 1.25, opacity: 0.26 },
   },
 };
 

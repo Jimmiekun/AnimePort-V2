@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Glow Hub project preview</title>
+  <desc id="desc">Original preview artwork for Glow Hub with a violet and pink cosmetics motif.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090a0f"/><stop offset="1" stop-color="#211127"/></linearGradient>
+    <radialGradient id="glow" cx=".58" cy=".38" r=".62"><stop stop-color="#ff4fcf" stop-opacity=".42"/><stop offset=".48" stop-color="#7b5cff" stop-opacity=".18"/><stop offset="1" stop-color="#090a0f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <g transform="translate(910 210)">
+    <rect width="430" height="580" rx="42" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".12"/>
+    <rect x="48" y="55" width="334" height="220" rx="28" fill="#ff4fcf" fill-opacity=".10"/>
+    <circle cx="215" cy="165" r="75" fill="#ff4fcf" fill-opacity=".28"/>
+    <rect x="48" y="330" width="220" height="24" rx="12" fill="#ffffff" fill-opacity=".45"/>
+    <rect x="48" y="385" width="300" height="18" rx="9" fill="#ffffff" fill-opacity=".20"/>
+  </g>
+  <text x="155" y="455" fill="#f5f5f7" font-family="Arial,sans-serif" font-size="155" font-weight="800">GLOW</text>
+  <text x="155" y="590" fill="#ff4fcf" font-family="Arial,sans-serif" font-size="155" font-weight="800">HUB</text>
+</svg>

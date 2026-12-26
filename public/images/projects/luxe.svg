@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Luxe project preview</title>
+  <desc id="desc">Original preview artwork for Luxe with a plum and gold beauty-services motif.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1c0b12"/><stop offset="1" stop-color="#3a1522"/></linearGradient>
+    <radialGradient id="glow" cx=".66" cy=".26" r=".58"><stop stop-color="#d9a84e" stop-opacity=".42"/><stop offset="1" stop-color="#1c0b12" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <circle cx="1220" cy="320" r="170" fill="none" stroke="#d9a84e" stroke-opacity=".35" stroke-width="4"/>
+  <circle cx="1220" cy="320" r="100" fill="#d9a84e" fill-opacity=".08"/>
+  <text x="170" y="445" fill="#f7ede2" font-family="Georgia,serif" font-size="210" font-style="italic">Luxe</text>
+  <text x="180" y="535" fill="#d9a84e" font-family="Arial,sans-serif" font-size="34" letter-spacing="8">HAIR · NAILS · BEAUTY</text>
+  <path d="M180 610h910" stroke="#d9a84e" stroke-opacity=".35" stroke-width="3"/>
+</svg>

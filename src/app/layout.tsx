@@ -5,6 +5,8 @@ import "./globals.css";
 import { siteMeta } from "@/content/portfolio";
 import { ExperienceVeil } from "@/components/shared/ExperienceVeil";
 import { ThemeSwitcher } from "@/components/shared/ThemeSwitcher";
+import { VisualEffects } from "@/components/shared/VisualEffects";
+import { VisualSettings } from "@/components/shared/VisualSettings";
 
 export const metadata: Metadata = {
   title: { default: siteMeta.title, template: "%s | Jason" },
@@ -35,8 +37,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <VisualEffects />
         <ExperienceVeil />
-        {children}
+        <div className="relative z-10">{children}</div>
+        <VisualSettings />
         <ThemeSwitcher />
       </body>
     </html>

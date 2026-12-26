@@ -39,6 +39,10 @@ export function HorizontalTrack({ id, header, children, label, className }: Prop
 
     let cancelled = false;
     let revert: (() => void) | undefined;
+    const cards = Array.from(trackEl.querySelectorAll<HTMLElement>("[data-card]"));
+    cards.forEach((card) => {
+      card.dataset.parallaxEnabled = "true";
+    });
 
     loadGsap().then(({ gsap, ScrollTrigger }) => {
       if (cancelled) return;
@@ -60,6 +64,12 @@ export function HorizontalTrack({ id, header, children, label, className }: Prop
             },
             onUpdate: (self) => {
               if (bar.current) bar.current.style.transform = `scaleX(${self.progress})`;
+              cards.forEach((card, index) => {
+                const speed = 0.48 + (index % 3) * 0.18;
+                const direction = index % 2 === 0 ? 1 : -1;
+                const y = (self.progress - 0.5) * 14 * speed * direction;
+                card.style.setProperty("--parallax-y", `${y.toFixed(2)}px`);
+              });
             },
           },
         });
@@ -68,6 +78,10 @@ export function HorizontalTrack({ id, header, children, label, className }: Prop
         ctx.revert();
         trigger.current = null;
         if (bar.current) bar.current.style.transform = "scaleX(0)";
+        cards.forEach((card) => {
+          delete card.dataset.parallaxEnabled;
+          card.style.removeProperty("--parallax-y");
+        });
       };
       // fonts and images change widths after first paint
       void document.fonts?.ready.then(() => !cancelled && ScrollTrigger.refresh());

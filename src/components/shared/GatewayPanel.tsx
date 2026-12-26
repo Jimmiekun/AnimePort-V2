@@ -10,10 +10,10 @@ import { cn } from "@/lib/utils";
 import { ThemeScope } from "./ThemeScope";
 
 const GATEWAY_IMAGES: Record<string, { src: string; position: string; blend?: boolean }> = {
-  ayanokoji: { src: "/images/ayanokoji/gaze-portrait-900.webp", position: "50% 22%" },
-  megumi: { src: "/images/megumi/shadow-portrait-900.webp", position: "56% 34%" },
-  aizen: { src: "/images/aizen/portrait-900.webp", position: "50% 18%", blend: true },
-  maki: { src: "/images/maki/portrait-900.webp", position: "46% 22%" },
+  ayanokoji: { src: "/images/artwork/ayanokoji.svg", position: "62% 50%" },
+  megumi: { src: "/images/artwork/megumi.svg", position: "72% 44%" },
+  aizen: { src: "/images/artwork/aizen.svg", position: "68% 42%", blend: true },
+  maki: { src: "/images/artwork/maki.svg", position: "66% 48%" },
 };
 
 const BACKDROPS: Record<string, string> = {
@@ -50,20 +50,20 @@ export function GatewayPanel({ theme }: { theme: CharacterTheme }) {
                 priority
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className={cn(
-                  "object-cover opacity-70 transition-opacity duration-700 group-hover:opacity-100",
+                  "object-cover opacity-75 transition-[opacity,transform] duration-700 group-hover:opacity-100 group-hover:scale-[1.02]",
                   GATEWAY_IMAGES[theme.id].blend && "mix-blend-multiply",
                 )}
                 style={{ objectPosition: GATEWAY_IMAGES[theme.id].position }}
               />
-              <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/30 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/35 to-transparent" />
             </>
           ) : (
             <div className="absolute inset-0" style={{ background: BACKDROPS[theme.id] }} aria-hidden="true" />
           )}
           <div className="relative z-10">
-            <p className="text-sm text-muted">{theme.layoutName}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">{theme.layoutName}</p>
             <span className="block font-display text-5xl font-black uppercase leading-none lg:text-6xl">{theme.name}</span>
-            <p className="mt-2 max-w-[28ch] text-muted">{theme.blurb}</p>
+            <p className="mt-3 max-w-[28ch] text-sm leading-relaxed text-muted">{theme.blurb}</p>
             <p className="mt-3 text-sm font-semibold text-accent">{theme.status === "ready" ? "Open" : "Coming soon"}</p>
           </div>
         </Link>

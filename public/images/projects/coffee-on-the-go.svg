@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Coffee On The Go project preview</title>
+  <desc id="desc">Original preview artwork for Coffee On The Go with an amber 3D coffee motif.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c0a09"/><stop offset="1" stop-color="#292524"/></linearGradient>
+    <radialGradient id="glow" cx=".62" cy=".42" r=".54"><stop stop-color="#f59e0b" stop-opacity=".42"/><stop offset="1" stop-color="#0c0a09" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <g transform="translate(990 220)">
+    <ellipse cx="170" cy="520" rx="260" ry="55" fill="#f59e0b" fill-opacity=".12"/>
+    <path d="M45 110h250l-25 390H70Z" fill="#d6d3d1" fill-opacity=".12" stroke="#f59e0b" stroke-opacity=".5" stroke-width="5"/>
+    <ellipse cx="170" cy="110" rx="125" ry="42" fill="#f59e0b" fill-opacity=".28"/>
+    <ellipse cx="170" cy="105" rx="92" ry="24" fill="#451a03"/>
+  </g>
+  <text x="145" y="400" fill="#fafaf9" font-family="Arial,sans-serif" font-size="120" font-weight="800">COFFEE</text>
+  <text x="145" y="535" fill="#f59e0b" font-family="Arial,sans-serif" font-size="120" font-weight="800">ON THE GO</text>
+  <text x="150" y="630" fill="#a8a29e" font-family="Arial,sans-serif" font-size="34" letter-spacing="7">INTERACTIVE 3D EXPERIENCE</text>
+</svg>

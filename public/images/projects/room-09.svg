@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Room 09 project preview</title>
+  <desc id="desc">Original preview artwork for Room 09 with a red mystery-room motif.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a0806"/><stop offset="1" stop-color="#28150d"/></linearGradient>
+    <radialGradient id="glow" cx=".72" cy=".35" r=".55"><stop stop-color="#e0a458" stop-opacity=".5"/><stop offset="1" stop-color="#0a0806" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <g fill="none" stroke="#e0a458" stroke-opacity=".22" stroke-width="3">
+    <rect x="170" y="140" width="1260" height="720" rx="28"/>
+    <rect x="245" y="215" width="1110" height="570" rx="18"/>
+  </g>
+  <text x="800" y="500" text-anchor="middle" fill="#f1c17c" font-family="Georgia,serif" font-size="250" font-weight="700">09</text>
+  <text x="800" y="715" text-anchor="middle" fill="#efe3cf" font-family="Arial,sans-serif" font-size="55" letter-spacing="12">ROOM 09</text>
+</svg>

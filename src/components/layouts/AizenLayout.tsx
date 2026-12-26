@@ -9,9 +9,9 @@ import { Reveal } from "@/components/shared/Reveal";
 import { ThemeScope } from "@/components/shared/ThemeScope";
 
 const IMG = {
-  portrait: "/images/aizen/portrait-1600.webp",
-  plate: "/images/aizen/plate-900.webp",
-  still: "/images/aizen/still-1024.webp",
+  portrait: "/images/artwork/aizen.svg",
+  plate: "/images/artwork/aizen.svg",
+  still: "/images/artwork/aizen.svg",
 } as const;
 
 const PAD = "px-5 sm:px-10 lg:px-[6vw]";
@@ -35,7 +35,7 @@ function Hero() {
     <section className="relative isolate min-h-svh">
       <PortraitStage
         src={IMG.portrait}
-        alt="Sosuke Aizen with brown hair and glasses, calmly adjusting them against a pale background"
+        alt="Original pale-blue editorial artwork for the Aizen environment"
         sizes="(min-width: 1024px) 62vw, 100vw"
         objectPosition="50% 24%"
         priority
@@ -53,7 +53,7 @@ function Hero() {
       >
         <Reveal className="mb-5 flex items-center gap-3 text-sm text-muted">
           <span className="h-px w-10 bg-accent" aria-hidden="true" />
-          {themes.aizen.layoutName}
+          {profile.role} · {themes.aizen.layoutName}
         </Reveal>
 
         <MaskedHeading
@@ -134,7 +134,7 @@ function Profile() {
             <i />
             <Image
               src={IMG.plate}
-              alt="Sosuke Aizen with long hair and a third eye mark, smiling in pale robes"
+              alt="Original quiet editorial artwork for the Aizen profile"
               fill
               sizes="(min-width: 1024px) 420px, 80vw"
               className="object-cover"

@@ -10,9 +10,9 @@ import { ThemeScope } from "@/components/shared/ThemeScope";
 import { cn } from "@/lib/utils";
 
 const IMG = {
-  portrait: "/images/megumi/shadow-portrait-1600.webp",
-  eye: "/images/megumi/eye-1400.webp",
-  plate: "/images/megumi/plate-800.webp",
+  portrait: "/images/artwork/megumi.svg",
+  eye: "/images/artwork/megumi.svg",
+  plate: "/images/artwork/megumi.svg",
 } as const;
 
 const PAD = "px-5 sm:px-10 lg:px-[6vw]";
@@ -39,7 +39,7 @@ function Hero() {
     <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden">
       <PortraitStage
         src={IMG.portrait}
-        alt="Megumi Fushiguro in dark clothes with white divine dogs and shadow wolves around him"
+        alt="Original midnight-blue cinematic artwork for the Megumi environment"
         sizes="(min-width: 1024px) 62vw, 100vw"
         objectPosition="56% 34%"
         priority
@@ -68,7 +68,7 @@ function Hero() {
       <div className={`relative z-10 mx-auto w-full max-w-[1500px] pb-28 pt-[48svh] lg:pb-24 lg:pt-16 ${PAD}`}>
         <Reveal className="mb-6 flex items-center gap-3 text-sm text-muted">
           <span className="h-px w-10 bg-accent" aria-hidden="true" />
-          {themes.megumi.layoutName}
+          {profile.role} · {themes.megumi.layoutName}
         </Reveal>
 
         <MaskedHeading
@@ -132,7 +132,7 @@ function Profile() {
             <i />
             <Image
               src={IMG.plate}
-              alt="Megumi Fushiguro in a dark uniform with one hand raised, the city behind him"
+              alt="Original abstract midnight-blue panel artwork for the Megumi profile"
               fill
               sizes="(min-width: 1024px) 400px, 80vw"
               className="object-cover"

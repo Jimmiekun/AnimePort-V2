@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1600" role="img" aria-labelledby="title desc">
+  <title id="title">Aizen cinematic environment</title>
+  <desc id="desc">Original abstract pale-blue editorial artwork with soft light, quiet columns and fine rules.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#edf3fb"/>
+      <stop offset=".55" stop-color="#dce7f5"/>
+      <stop offset="1" stop-color="#bacce3"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".72" cy=".18" r=".7">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".38" stop-color="#b8d1f3" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#dce7f5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="column" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+      <stop offset=".5" stop-color="#d5e3f5" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#95b2d8" stop-opacity=".08"/>
+    </linearGradient>
+  </defs>
+  <rect width="2400" height="1600" fill="url(#bg)"/>
+  <rect width="2400" height="1600" fill="url(#light)"/>
+  <g fill="url(#column)">
+    <path d="M1260-80h340l250 1760h-430Z"/>
+    <path d="M1710-80h250l440 1760h-330Z"/>
+  </g>
+  <g fill="none" stroke="#1d5bcb" stroke-opacity=".11" stroke-width="3">
+    <path d="M0 210h2400"/>
+    <path d="M0 1380h2400"/>
+    <path d="M240 0v1600"/>
+    <path d="M2160 0v1600"/>
+  </g>
+  <path d="M120 240h620" stroke="#1d5bcb" stroke-opacity=".28" stroke-width="6"/>
+  <circle cx="1830" cy="310" r="7" fill="#1d5bcb"/>
+</svg>

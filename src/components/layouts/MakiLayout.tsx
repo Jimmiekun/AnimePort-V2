@@ -9,9 +9,9 @@ import { Reveal } from "@/components/shared/Reveal";
 import { ThemeScope } from "@/components/shared/ThemeScope";
 
 const IMG = {
-  portrait: "/images/maki/portrait-1600.webp",
-  plate: "/images/maki/plate-900.webp",
-  eye: "/images/maki/eye-1400.webp",
+  portrait: "/images/artwork/maki.svg",
+  plate: "/images/artwork/maki.svg",
+  eye: "/images/artwork/maki.svg",
 } as const;
 
 const PAD = "px-5 sm:px-10 lg:px-[6vw]";
@@ -46,7 +46,7 @@ function Hero() {
 
       <PortraitStage
         src={IMG.portrait}
-        alt="Maki Zenin with scars across her face in dark clothing, looking back over her shoulder"
+        alt="Original forest-green cinematic artwork for the Maki environment"
         sizes="(min-width: 1024px) 60vw, 100vw"
         objectPosition="46% 22%"
         priority
@@ -63,7 +63,7 @@ function Hero() {
       >
         <Reveal className="mb-5 flex items-center gap-3 text-sm text-muted">
           <span className="h-1 w-10 bg-accent" aria-hidden="true" />
-          {themes.maki.layoutName}
+          {profile.role} · {themes.maki.layoutName}
         </Reveal>
 
         <MaskedHeading
@@ -144,7 +144,7 @@ function Profile() {
             <i />
             <Image
               src={IMG.plate}
-              alt="Maki Zenin with short green hair, scars and a dark cloak, holding her collar"
+              alt="Original abstract forest-green grid artwork for the Maki profile"
               fill
               sizes="(min-width: 1024px) 420px, 80vw"
               className="object-cover"

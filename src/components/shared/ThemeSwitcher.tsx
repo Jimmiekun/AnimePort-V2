@@ -30,12 +30,12 @@ export function ThemeSwitcher() {
     <nav
       aria-label="Switch experience"
       style={themeVars(active)}
-      className="fixed inset-x-0 bottom-3 z-50 mx-auto flex w-fit max-w-[calc(100vw-1.5rem)] border border-line bg-bg/85 text-fg backdrop-blur-sm"
+      className="surface-glass fixed inset-x-0 bottom-3 z-50 mx-auto flex w-fit max-w-[calc(100vw-1.5rem)] text-fg shadow-[0_14px_50px_rgba(0,0,0,.28)]"
     >
       <Link
         href="/"
         onClick={(e) => go(e, "/", "#050505")}
-        className="flex items-center px-3 py-2.5 text-xs text-muted transition-colors hover:text-fg"
+        className="flex min-h-11 items-center px-3 text-xs text-muted transition-colors hover:text-accent"
         aria-label="All perspectives"
       >
         <span aria-hidden="true" className="grid grid-cols-2 gap-[3px]">
@@ -54,8 +54,8 @@ export function ThemeSwitcher() {
             onClick={(e) => go(e, `/${id}`, t.palette.bg)}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "flex items-center gap-2 border-l border-line px-3 py-2.5 text-xs transition-colors",
-              isActive ? "bg-panel text-fg" : "text-muted hover:text-fg",
+              "flex min-h-11 items-center gap-2 border-l border-line px-3 text-xs transition-colors",
+              isActive ? "bg-strong text-on-strong" : "text-muted hover:bg-panel/70 hover:text-fg",
             )}
           >
             <span aria-hidden="true" className="block size-2 shrink-0" style={{ background: t.palette.accent }} />

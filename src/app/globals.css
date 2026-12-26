@@ -10,6 +10,8 @@
   --color-strong: var(--strong);
   --color-on-strong: var(--on-strong);
   --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
   --font-display: var(--font-display-stack);
   --font-sans: var(--font-body-stack);
   --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
@@ -26,6 +28,28 @@ html {
   /* `clip` (not `hidden`) so ancestors never become scroll containers, which would break pinning. */
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent, #ec3b4d) transparent;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--bg, #050505) 92%, transparent);
+}
+
+html::-webkit-scrollbar-thumb {
+  border: 2px solid var(--bg, #050505);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent, #ec3b4d), var(--strong, #b3122a));
+  background-clip: padding-box;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--accent, #ec3b4d);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -39,6 +63,28 @@ body {
   font-family: var(--font-body-stack);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+html[data-contrast="enhanced"] [data-theme] {
+  --muted: var(--contrast-muted) !important;
+}
+
+html[data-atmosphere="calm"] .atmosphere {
+  opacity: 0.42 !important;
+  filter: saturate(0.72);
+}
+
+html[data-atmosphere="calm"] .ambient-drift {
+  animation: none !important;
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 :focus-visible {
@@ -166,6 +212,68 @@ body {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
+.surface-glass {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.surface-strong {
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+}
+
+.ambient-drift {
+  animation: ambient-drift 18s ease-in-out infinite alternate;
+}
+
+.ambient-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (pointer: fine) {
+  html[data-custom-cursor="true"],
+  html[data-custom-cursor="true"] * {
+    cursor: none !important;
+  }
+}
+
+.custom-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 120;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--cursor-accent, #ec3b4d);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cursor-accent, #ec3b4d) 16%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--cursor-accent, #ec3b4d) 18%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center;
+}
+
+.custom-cursor[data-mode="interactive"] {
+  border-width: 2px;
+  background: color-mix(in srgb, var(--cursor-accent, #ec3b4d) 26%, transparent);
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(-1%, -1%, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(1%, 1%, 0) scale(1.06);
+  }
+}
+
 /* Evidence-plate corner brackets. */
 .brackets > i {
   position: absolute;
@@ -192,6 +300,38 @@ body {
   scrollbar-color: var(--strong) transparent;
 }
 
+.project-card-parallax {
+  transform: translate3d(0, var(--parallax-y, 0), 0);
+}
+
+.project-card-parallax[data-parallax-enabled="true"] {
+  will-change: transform;
+}
+
+.project-card-tilt {
+  transform-origin: center;
+}
+
+.project-card-tilt[data-effects="true"] {
+  transform: perspective(1100px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    scale(var(--card-scale, 1));
+  transition: transform 0.18s var(--ease);
+  will-change: transform;
+}
+
+.project-card-shine {
+  background: radial-gradient(
+    circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    color-mix(in srgb, var(--accent) 26%, transparent),
+    transparent 44%
+  );
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 0.18s ease;
+  mix-blend-mode: soft-light;
+}
+
 /* ---------- Reduced motion: everything visible, nothing animated ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -214,5 +354,23 @@ body {
   .portrait-img {
     opacity: 1;
     transform: none;
+  }
+  .project-card-parallax,
+  .project-card-tilt {
+    transform: none !important;
+    will-change: auto !important;
+  }
+  .project-card-shine {
+    opacity: 0 !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .project-card-tilt {
+    transform: none !important;
+    will-change: auto !important;
+  }
+  .project-card-shine {
+    opacity: 0 !important;
   }
 }

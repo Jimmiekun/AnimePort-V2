@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1600" role="img" aria-labelledby="title desc">
+  <title id="title">Megumi cinematic environment</title>
+  <desc id="desc">Original abstract midnight-blue artwork with rising architectural panels and cool atmospheric light.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#03050d"/>
+      <stop offset=".52" stop-color="#071020"/>
+      <stop offset="1" stop-color="#0d1a38"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".72" cy=".24" r=".68">
+      <stop offset="0" stop-color="#7399ff" stop-opacity=".56"/>
+      <stop offset=".38" stop-color="#2446a8" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#050813" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17284a" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#09101f" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <rect width="2400" height="1600" fill="url(#bg)"/>
+  <rect width="2400" height="1600" fill="url(#light)"/>
+  <g fill="url(#panel)" stroke="#93b0ff" stroke-opacity=".15" stroke-width="3">
+    <path d="M1520-80h780v1680h-130c-92-420-178-810-260-1170-56-247-186-417-390-510Z"/>
+    <path d="M1280 160h760v1440h-220c-79-339-160-649-242-930-73-248-172-418-298-510Z"/>
+    <path d="M980 440h720v1160h-280c-52-254-112-494-180-720-60-199-147-346-260-440Z"/>
+  </g>
+  <g fill="none" stroke="#b6c9ff" stroke-opacity=".11">
+    <path d="M0 1220h2400"/>
+    <path d="M0 1320h2400"/>
+    <path d="M0 1420h2400"/>
+    <path d="M1280 160l760 0"/>
+    <path d="M980 440l720 0"/>
+  </g>
+  <circle cx="1780" cy="350" r="8" fill="#7aa2ff"/>
+  <circle cx="1340" cy="680" r="4" fill="#b6c9ff"/>
+</svg>

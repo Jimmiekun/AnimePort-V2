@@ -65,7 +65,7 @@ export function PortraitStage({ src, alt, sizes, className, objectPosition = "50
         sizes={sizes}
         priority={priority}
         onLoad={() => setReady(true)}
-        className="portrait-img object-cover"
+        className="portrait-img ambient-drift object-cover"
         style={{ objectPosition }}
       />
       {children}
