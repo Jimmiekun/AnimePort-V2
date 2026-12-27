@@ -14,6 +14,7 @@
   --color-surface-strong: var(--surface-strong);
   --font-display: var(--font-display-stack);
   --font-sans: var(--font-body-stack);
+  --font-label: var(--font-label-stack);
   --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -69,13 +70,27 @@ html[data-contrast="enhanced"] [data-theme] {
   --muted: var(--contrast-muted) !important;
 }
 
-html[data-atmosphere="calm"] .atmosphere {
-  opacity: 0.42 !important;
-  filter: saturate(0.72);
+/* Graphics presets: CSS side of the budget declared in src/lib/graphics.ts. */
+html[data-graphics="low"] .atmosphere {
+  opacity: 0.5 !important;
+  filter: saturate(0.75);
 }
 
-html[data-atmosphere="calm"] .ambient-drift {
+html[data-graphics="low"] .ambient-drift {
   animation: none !important;
+}
+
+html[data-graphics="low"] .surface-glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-graphics="low"] .grain::before {
+  opacity: 0.05;
+}
+
+html[data-graphics="maximum"] .grain::before {
+  opacity: 0.11;
 }
 
 html[data-motion="reduced"] *,
@@ -228,7 +243,7 @@ html[data-motion="reduced"] *::after {
   animation: ambient-drift 18s ease-in-out infinite alternate;
 }
 
-.ambient-particles {
+.particle-field {
   position: fixed;
   inset: 0;
   z-index: 0;

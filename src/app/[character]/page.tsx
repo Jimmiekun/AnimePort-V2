@@ -28,16 +28,47 @@ export default async function CharacterPage({ params }: { params: Promise<Params
   const theme = getTheme((await params).character);
   if (!theme) notFound();
 
+  // Page background lives on <html> so the particle layer stays visible behind
+  // the content. Rendered on the server too, so there is no flash before hydration.
+  const pageBackground = (
+    <style>{`html{background-color:${theme.palette.bg};color-scheme:${theme.scheme}}`}</style>
+  );
+
   switch (theme.id) {
     case "ayanokoji":
-      return <AyanokojiLayout />;
+      return (
+        <>
+          {pageBackground}
+          <AyanokojiLayout />
+        </>
+      );
     case "megumi":
-      return <MegumiLayout />;
+      return (
+        <>
+          {pageBackground}
+          <MegumiLayout />
+        </>
+      );
     case "aizen":
-      return <AizenLayout />;
+      return (
+        <>
+          {pageBackground}
+          <AizenLayout />
+        </>
+      );
     case "maki":
-      return <MakiLayout />;
+      return (
+        <>
+          {pageBackground}
+          <MakiLayout />
+        </>
+      );
     default:
-      return <ComingSoonLayout theme={theme} />;
+      return (
+        <>
+          {pageBackground}
+          <ComingSoonLayout theme={theme} />
+        </>
+      );
   }
 }

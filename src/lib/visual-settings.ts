@@ -1,15 +1,16 @@
-export type AtmosphereMode = "full" | "calm";
+import { detectPreset, isGraphicsPreset, readDeviceHints, type GraphicsPreset } from "./graphics";
+
 export type MotionMode = "system" | "reduced";
 export type ContrastMode = "standard" | "enhanced";
 
 export interface VisualSettings {
-  atmosphere: AtmosphereMode;
+  graphics: GraphicsPreset;
   motion: MotionMode;
   contrast: ContrastMode;
 }
 
 export const DEFAULT_VISUAL_SETTINGS: VisualSettings = {
-  atmosphere: "full",
+  graphics: "balanced",
   motion: "system",
   contrast: "standard",
 };
@@ -20,9 +21,18 @@ const SETTINGS_EVENT = "animeport:visual-settings";
 let currentSettings = DEFAULT_VISUAL_SETTINGS;
 let initialized = false;
 
-function normalizeSettings(value: Partial<VisualSettings>): VisualSettings {
+function normalizeSettings(value: Partial<VisualSettings> & { atmosphere?: string }): VisualSettings {
+  // Old saves stored { atmosphere: "full" | "calm" }. Map them onto presets.
+  const migrated: GraphicsPreset | undefined = isGraphicsPreset(value.graphics)
+    ? value.graphics
+    : value.atmosphere === "calm"
+      ? "balanced"
+      : value.atmosphere === "full"
+        ? "maximum"
+        : undefined;
+
   return {
-    atmosphere: value.atmosphere === "calm" ? "calm" : "full",
+    graphics: migrated ?? DEFAULT_VISUAL_SETTINGS.graphics,
     motion: value.motion === "reduced" ? "reduced" : "system",
     contrast: value.contrast === "enhanced" ? "enhanced" : "standard",
   };
@@ -30,26 +40,30 @@ function normalizeSettings(value: Partial<VisualSettings>): VisualSettings {
 
 function applyDataAttributes(settings: VisualSettings) {
   const root = document.documentElement;
-  root.dataset.atmosphere = settings.atmosphere;
+  root.dataset.graphics = settings.graphics;
   root.dataset.motion = settings.motion;
   root.dataset.contrast = settings.contrast;
 }
 
-function readStoredSettings(): VisualSettings {
+function readStoredSettings(): VisualSettings | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_VISUAL_SETTINGS;
+    if (!raw) return null;
     return normalizeSettings(JSON.parse(raw) as Partial<VisualSettings>);
   } catch (error) {
     console.warn("Unable to read visual settings.", error);
-    return DEFAULT_VISUAL_SETTINGS;
+    return null;
   }
 }
 
 export function getVisualSettings(): VisualSettings {
   if (typeof window === "undefined") return DEFAULT_VISUAL_SETTINGS;
   if (!initialized) {
-    currentSettings = readStoredSettings();
+    // First visit: choose a preset from device capability, then let the visitor change it.
+    currentSettings = readStoredSettings() ?? {
+      ...DEFAULT_VISUAL_SETTINGS,
+      graphics: detectPreset(readDeviceHints()),
+    };
     initialized = true;
     applyDataAttributes(currentSettings);
   }
@@ -72,7 +86,7 @@ export function subscribeToVisualSettings(callback: () => void) {
   const onSettings = () => callback();
   const onStorage = (event: StorageEvent) => {
     if (event.key !== STORAGE_KEY) return;
-    currentSettings = readStoredSettings();
+    currentSettings = readStoredSettings() ?? DEFAULT_VISUAL_SETTINGS;
     applyDataAttributes(currentSettings);
     callback();
   };

@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useVisualSettings } from "@/hooks/useVisualSettings";
 import { getTheme, themes } from "@/content/themes";
+import type { GraphicsPreset } from "@/lib/graphics";
 import {
   setVisualSettings,
-  type AtmosphereMode,
   type ContrastMode,
   type MotionMode,
 } from "@/lib/visual-settings";
@@ -14,6 +14,12 @@ import { themeVars } from "./ThemeScope";
 
 const OPTION_CLASS =
   "rounded-sm border border-line px-3 py-2 text-xs font-semibold transition-colors";
+
+const GRAPHICS_OPTIONS: { value: GraphicsPreset; label: string; hint: string }[] = [
+  { value: "maximum", label: "Maximum", hint: "Full particles, glow, parallax, tilt." },
+  { value: "balanced", label: "Balanced", hint: "Moderate particles, lighter effects." },
+  { value: "low", label: "Low", hint: "Few particles, no glow or tilt." },
+];
 
 function OptionButton({
   active,
@@ -40,6 +46,8 @@ export function VisualSettings() {
   const settings = useVisualSettings();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const activeTheme = getTheme(pathname.split("/")[1] ?? "") ?? themes.ayanokoji;
 
@@ -49,18 +57,39 @@ export function VisualSettings() {
       if (!root.current?.contains(event.target as Node)) setOpen(false);
     };
     const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
+      }
     };
     document.addEventListener("pointerdown", close);
     document.addEventListener("keydown", escape);
+    const first = panel.current?.querySelector<HTMLElement>("button");
+    first?.focus();
     return () => {
       document.removeEventListener("pointerdown", close);
       document.removeEventListener("keydown", escape);
     };
   }, [open]);
 
+  // Keep keyboard focus inside the open panel.
+  const onPanelKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab" || !panel.current) return;
+    const items = panel.current.querySelectorAll<HTMLElement>("button");
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   const update = (patch: {
-    atmosphere?: AtmosphereMode;
+    graphics?: GraphicsPreset;
     motion?: MotionMode;
     contrast?: ContrastMode;
   }) => setVisualSettings({ ...settings, ...patch });
@@ -68,6 +97,7 @@ export function VisualSettings() {
   return (
     <div ref={root} style={themeVars(activeTheme)} className="fixed right-4 top-4 z-[70] bg-bg text-fg">
       <button
+        ref={trigger}
         type="button"
         aria-label="Visual settings"
         aria-expanded={open}
@@ -82,19 +112,30 @@ export function VisualSettings() {
 
       {open ? (
         <div
+          ref={panel}
           id="visual-settings-panel"
           role="dialog"
           aria-label="Visual settings"
+          onKeyDown={onPanelKeyDown}
           className="absolute right-0 top-14 w-[min(19rem,calc(100vw-2rem))] border border-line bg-bg/95 p-4 text-fg shadow-[0_24px_70px_rgba(0,0,0,.32)] backdrop-blur-xl"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Visual settings</p>
           <div className="mt-4 space-y-4">
             <fieldset>
-              <legend className="mb-2 text-sm font-semibold">Atmosphere</legend>
-              <div className="flex gap-2">
-                <OptionButton active={settings.atmosphere === "full"} label="Full" onClick={() => update({ atmosphere: "full" })} />
-                <OptionButton active={settings.atmosphere === "calm"} label="Calm" onClick={() => update({ atmosphere: "calm" })} />
+              <legend className="mb-2 text-sm font-semibold">Graphics</legend>
+              <div className="grid grid-cols-3 gap-2">
+                {GRAPHICS_OPTIONS.map((option) => (
+                  <OptionButton
+                    key={option.value}
+                    active={settings.graphics === option.value}
+                    label={option.label}
+                    onClick={() => update({ graphics: option.value })}
+                  />
+                ))}
               </div>
+              <p className="mt-2 text-xs leading-relaxed text-muted">
+                {GRAPHICS_OPTIONS.find((option) => option.value === settings.graphics)?.hint}
+              </p>
             </fieldset>
             <fieldset>
               <legend className="mb-2 text-sm font-semibold">Motion</legend>

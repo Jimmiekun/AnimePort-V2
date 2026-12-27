@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/big-shoulders-display";
 import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource/anton/latin-400.css";
 import "./globals.css";
 import { siteMeta } from "@/content/portfolio";
 import { ExperienceVeil } from "@/components/shared/ExperienceVeil";

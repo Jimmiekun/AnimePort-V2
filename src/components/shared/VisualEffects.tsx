@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { getTheme, themes } from "@/content/themes";
-import { AmbientParticles } from "./AmbientParticles";
+import { ParticleField } from "@/components/experience/ParticleField";
 import { CustomCursor } from "./CustomCursor";
 
 export function VisualEffects() {
@@ -29,7 +29,7 @@ export function VisualEffects() {
 
   return (
     <>
-      <AmbientParticles theme={activeTheme} />
+      <ParticleField theme={activeTheme} />
       <CustomCursor theme={activeTheme} />
     </>
   );
