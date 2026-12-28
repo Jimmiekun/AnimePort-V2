@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { artwork } from "@/content/artwork";
 import { contactLinks, futureProject, profile, projects } from "@/content/portfolio";
 import { themes } from "@/content/themes";
 import { HorizontalTrack } from "@/components/shared/HorizontalTrack";
@@ -9,11 +10,7 @@ import { Reveal } from "@/components/shared/Reveal";
 import { ThemeScope } from "@/components/shared/ThemeScope";
 import { cn } from "@/lib/utils";
 
-const IMG = {
-  portrait: "/images/artwork/megumi.svg",
-  eye: "/images/artwork/megumi.svg",
-  plate: "/images/artwork/megumi.svg",
-} as const;
+const ART = artwork.megumi;
 
 const PAD = "px-5 sm:px-10 lg:px-[6vw]";
 
@@ -36,19 +33,21 @@ export function MegumiLayout() {
 
 function Hero() {
   return (
-    <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden">
+    <section className="relative isolate flex flex-col justify-end overflow-hidden lg:min-h-svh">
       <PortraitStage
-        src={IMG.portrait}
-        alt="Original midnight-blue cinematic artwork for the Megumi environment"
-        sizes="(min-width: 1024px) 62vw, 100vw"
-        objectPosition="56% 34%"
+        src={ART.hero.src}
+        alt="Megumi Fushiguro between his two shadow wolves"
+        sizes="(min-width: 1024px) 64vw, 100vw"
+        objectPosition="52% 30%"
         priority
         scrollFade
-        className="absolute inset-x-0 top-0 -z-10 h-[52svh] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[62%]"
+        blur={ART.hero.blur}
+        imageClassName="brightness-[1.15]"
+        className="absolute inset-x-0 top-0 -z-10 h-[32svh] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[64%]"
       >
-        <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/25 to-transparent" />
-        <div className="absolute inset-0 hidden bg-linear-to-r from-bg via-bg/35 to-transparent lg:block" />
-        <div className="absolute inset-0 [background:radial-gradient(ellipse_at_62%_38%,transparent_30%,rgba(5,8,19,0.72)_100%)]" />
+        <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/10 to-transparent" />
+        <div className="absolute inset-0 hidden bg-linear-to-r from-bg via-bg/15 to-transparent lg:block" />
+        <div className="absolute inset-0 [background:radial-gradient(ellipse_at_62%_38%,transparent_58%,rgba(5,8,19,0.28)_100%)]" />
       </PortraitStage>
 
       {/* Layered panels rising over the portrait, driven by pure CSS. */}
@@ -65,7 +64,17 @@ function Hero() {
         </div>
       </div>
 
-      <div className={`relative z-10 mx-auto w-full max-w-[1500px] pb-28 pt-[48svh] lg:pb-24 lg:pt-16 ${PAD}`}>
+      {/* Desktop focal card: a caption slab over the art. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-10 right-[6vw] z-0 hidden w-56 border border-line bg-bg/60 p-4 text-right shadow-[0_18px_60px_rgba(0,0,0,.35)] backdrop-blur-md lg:block"
+      >
+        <p className="font-display text-5xl font-bold leading-none text-accent">01</p>
+        <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">Shadow panels</p>
+        <p className="mt-1 text-xs text-muted">Selected work — 2026</p>
+      </div>
+
+      <div className={`relative z-10 mx-auto w-full max-w-[1500px] pb-[calc(8.5rem+env(safe-area-inset-bottom))] pt-[calc(32svh+2.5rem)] lg:pb-24 lg:pt-16 ${PAD}`}>
         <Reveal className="mb-6 flex items-center gap-3 text-sm text-muted">
           <span className="h-px w-10 bg-accent" aria-hidden="true" />
           {profile.role} · {themes.megumi.layoutName}
@@ -73,10 +82,11 @@ function Hero() {
 
         <MaskedHeading
           as="h1"
+          effect="layers"
           lines={[themes.megumi.name]}
           immediate
           delay={120}
-          className="font-display text-[clamp(3.25rem,19vw,10rem)] font-black uppercase leading-[0.9] tracking-tight lg:text-[clamp(7rem,17vw,16rem)]"
+          className="font-display text-[clamp(3.25rem,19vw,10rem)] font-black uppercase leading-[0.9] tracking-tight lg:text-[clamp(7rem,16vw,15rem)]"
         />
 
         <div className="mt-8 grid gap-10 border-t border-line pt-8 lg:grid-cols-12 lg:items-start">
@@ -131,10 +141,13 @@ function Profile() {
             <i />
             <i />
             <Image
-              src={IMG.plate}
-              alt="Original abstract midnight-blue panel artwork for the Megumi profile"
+              src={ART.decor.src}
+              alt="Megumi Fushiguro at a sink in blue daylight"
               fill
               sizes="(min-width: 1024px) 400px, 80vw"
+              placeholder="blur"
+              blurDataURL={ART.decor.blur}
+              loading="lazy"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-linear-to-t from-bg/70 via-transparent to-transparent" />
@@ -144,6 +157,7 @@ function Profile() {
         <div className="lg:col-span-7 lg:col-start-6">
           <Reveal className="mb-4 text-sm text-muted">01 — Background</Reveal>
           <MaskedHeading
+            effect="layers"
             lines={["About"]}
             className="font-display text-7xl font-black uppercase leading-[0.9] lg:text-8xl"
           />
@@ -180,9 +194,9 @@ function Projects() {
         <div className={`pb-8 lg:pb-6 ${PAD}`}>
           <ImageText
             text="Projects"
-            src={IMG.eye}
-            position="52% 34%"
-            tint="linear-gradient(180deg, rgba(5,8,19,.32), rgba(5,8,19,.12))"
+            src={ART.text.src}
+            position="50% 42%"
+            tint="linear-gradient(180deg, rgba(5,8,19,.42), rgba(5,8,19,.2))"
             className="font-display text-[clamp(2.75rem,15vw,7rem)] font-black uppercase leading-[0.95] lg:text-[clamp(5rem,10vw,10rem)]"
           />
           <p className="mt-3 max-w-[48ch] text-muted">Keep scrolling to move through the projects, or swipe on a touch screen.</p>
@@ -199,16 +213,36 @@ function Projects() {
 
 function Contact() {
   return (
-    <section id="contact" className={`relative overflow-hidden border-t border-line pb-32 pt-24 lg:pt-36 ${PAD}`}>
+    <section id="contact" className={`relative overflow-hidden border-t border-line pb-[calc(8rem+env(safe-area-inset-bottom))] pt-24 lg:pt-36 ${PAD}`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className={cn("absolute right-[2%] top-1/2 hidden h-[70%] w-[40%] -translate-y-1/2 -skew-x-6 lg:block", PANEL_BG)} />
       </div>
 
       <div className="mx-auto grid max-w-[1300px] gap-12 lg:grid-cols-12 lg:items-end">
-        <MaskedHeading
-          lines={["Get in", "touch"]}
-          className="font-display text-[clamp(4.5rem,18vw,8rem)] font-black uppercase leading-[0.9] lg:col-span-5 lg:text-[clamp(5rem,9vw,9rem)]"
-        />
+        <div className="lg:col-span-5">
+          <MaskedHeading
+            effect="layers"
+            lines={["Get in", "touch"]}
+            className="font-display text-[clamp(4rem,18vw,8rem)] font-black uppercase leading-[0.9] lg:text-[clamp(5rem,9vw,9rem)]"
+          />
+          <Reveal delay={150} className="mt-10 hidden max-w-[280px] lg:block">
+            <figure className="relative aspect-4/5 overflow-hidden border border-line">
+              <Image
+                src={ART.extra.src}
+                alt="Megumi Fushiguro in a dark suit against a deep red room"
+                fill
+                sizes="280px"
+                placeholder="blur"
+                blurDataURL={ART.extra.blur}
+                loading="lazy"
+                className="object-cover"
+                style={{ objectPosition: "50% 30%" }}
+              />
+              <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-bg via-bg/10 to-transparent" />
+            </figure>
+            <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">Still 02 — After hours</p>
+          </Reveal>
+        </div>
         <ul className="divide-y divide-line border-y border-line lg:col-span-7">
           {contactLinks.filter((link) => link.href).map((l) => (
             <li key={l.label}>

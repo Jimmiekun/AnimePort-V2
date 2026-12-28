@@ -152,21 +152,108 @@ html[data-motion="reduced"] *::after {
   opacity: 1;
 }
 
-/* Text masking: each line slides up from behind its own clip box. */
+/* ---------- Text masking: one base clip, four perspective treatments ---------- */
 .mask-line {
+  position: relative;
   display: block;
   overflow: hidden;
-  /* room for descenders / tall glyphs without breaking the clip */
+  /* room for descenders / tall glyphs and ghost offsets without breaking the clip */
   padding-block: 0.1em;
   margin-block: -0.1em;
+  padding-inline: 0.1em;
+  margin-inline: -0.1em;
 }
-.mask-line > span {
+.mask-line > .mask-inner {
+  position: relative;
+  z-index: 1;
   display: block;
   transform: translateY(112%);
-  transition: transform 1.1s var(--ease) var(--d, 0ms);
+  transition: transform 1.1s var(--ease-perspective, var(--ease)) var(--d, 0ms);
 }
-[data-in="true"] .mask-line > span {
+[data-in="true"] .mask-line > .mask-inner {
   transform: none;
+}
+
+/* Decorative outline copy behind a line (layered lettering). Never read by screen readers. */
+.mask-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent);
+  opacity: 0;
+  transition:
+    transform 1.2s var(--ease-perspective, var(--ease)) var(--d, 0ms),
+    opacity 0.8s ease var(--d, 0ms);
+}
+
+/* Ayanokoji — snap: fast, crisp line clip with a hard stop. */
+[data-effect="snap"] .mask-line > .mask-inner {
+  transform: translateY(115%);
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+}
+[data-effect="snap"][data-in="true"] .mask-line > .mask-inner {
+  transform: none;
+}
+
+/* Megumi — layers: a tilted outline copy slides in behind each line. */
+[data-effect="layers"] .mask-ghost {
+  transform: translate(-0.07em, 0.04em);
+}
+[data-effect="layers"] .mask-line > .mask-inner {
+  transform: translateY(112%) skewY(2deg);
+  transition: transform 1.25s var(--ease-perspective, var(--ease)) var(--d, 0ms);
+}
+[data-effect="layers"][data-in="true"] .mask-ghost {
+  opacity: 0.55;
+  transform: translate(0.045em, -0.03em);
+}
+[data-effect="layers"][data-in="true"] .mask-line > .mask-inner {
+  transform: none;
+}
+
+/* Aizen — fade: slow dissolve out of the clip box. */
+[data-effect="fade"] .mask-line > .mask-inner {
+  transform: translateY(36%);
+  opacity: 0;
+  transition:
+    transform 1.6s cubic-bezier(0.33, 0.15, 0.15, 1) var(--d, 0ms),
+    opacity 1.5s ease var(--d, 0ms);
+}
+[data-effect="fade"][data-in="true"] .mask-line > .mask-inner {
+  transform: none;
+  opacity: 1;
+}
+
+/* Maki — cut: a hard slanted slice from below with an offset outline copy. */
+[data-effect="cut"] .mask-line > .mask-inner {
+  transform: translateY(115%) skewY(5deg);
+  transform-origin: left bottom;
+  transition: transform 0.62s cubic-bezier(0.85, 0, 0.15, 1) var(--d, 0ms);
+}
+[data-effect="cut"] .mask-ghost {
+  -webkit-text-stroke-width: 1.5px;
+  transform: translate(0.11em, 0) skewX(-8deg);
+  transition:
+    transform 0.7s cubic-bezier(0.85, 0, 0.15, 1) var(--d, 0ms),
+    opacity 0.35s ease var(--d, 0ms);
+}
+[data-effect="cut"][data-in="true"] .mask-ghost {
+  opacity: 0.5;
+  transform: translate(0.055em, -0.015em) skewX(-8deg);
+}
+[data-effect="cut"][data-in="true"] .mask-line > .mask-inner {
+  transform: none;
+}
+
+/* Small screens: keep headings clean and readable, drop decorative copies. */
+@media (max-width: 639px) {
+  .mask-ghost {
+    display: none;
+  }
 }
 
 /* Text filled with an image. */
@@ -360,8 +447,17 @@ html[data-motion="reduced"] *::after {
   .reveal {
     opacity: 1;
   }
-  .mask-line > span {
-    transform: none;
+  .mask-line > .mask-inner {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .mask-ghost {
+    transition: none !important;
+    transform: translate(0.045em, -0.03em);
+    opacity: 0.5;
+  }
+  [data-effect="cut"] .mask-ghost {
+    transform: translate(0.055em, -0.015em) skewX(-8deg);
   }
   .redact::after {
     transform: scaleX(0);

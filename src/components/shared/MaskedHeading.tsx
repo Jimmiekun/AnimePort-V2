@@ -4,6 +4,8 @@ import type { CSSProperties } from "react";
 import { useInView } from "@/hooks/useInView";
 import { cn } from "@/lib/utils";
 
+export type MaskEffect = "rise" | "snap" | "layers" | "fade" | "cut";
+
 interface Props {
   lines: string[];
   as?: "h1" | "h2" | "h3";
@@ -12,16 +14,32 @@ interface Props {
   stagger?: number; // ms between lines
   /** Start immediately instead of waiting for scroll (use for the hero). */
   immediate?: boolean;
+  /** Per-perspective entrance: snap (Ayanokoji), layers (Megumi), fade (Aizen), cut (Maki). */
+  effect?: MaskEffect;
 }
 
-/** Heading whose lines rise out of a clipping mask. */
-export function MaskedHeading({ lines, as: Tag = "h2", className, delay = 0, stagger = 110, immediate = false }: Props) {
+/** Heading whose lines rise out of a clipping mask. Decorative layers are hidden from assistive tech. */
+export function MaskedHeading({
+  lines,
+  as: Tag = "h2",
+  className,
+  delay = 0,
+  stagger = 110,
+  immediate = false,
+  effect = "rise",
+}: Props) {
   const { ref, inView } = useInView<HTMLHeadingElement>(immediate ? "0px" : undefined);
+  const layered = effect === "layers" || effect === "cut";
   return (
-    <Tag ref={ref} data-in={inView} className={className}>
+    <Tag ref={ref} data-in={inView} data-effect={effect} className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="mask-line">
-          <span style={{ "--d": `${delay + i * stagger}ms` } as CSSProperties}>{line}</span>
+        <span key={i} className="mask-line" style={{ "--d": `${delay + i * stagger}ms` } as CSSProperties}>
+          {layered ? (
+            <span className="mask-ghost" aria-hidden="true">
+              {line}
+            </span>
+          ) : null}
+          <span className="mask-inner">{line}</span>
         </span>
       ))}
     </Tag>

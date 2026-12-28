@@ -15,6 +15,10 @@ interface Props {
   priority?: boolean;
   /** Fade the portrait out as its parent section scrolls away (GSAP ScrollTrigger). */
   scrollFade?: boolean;
+  /** Inline preview shown while the artwork loads. */
+  blur?: string;
+  /** Extra classes for the <img> only (e.g. a small brightness lift). */
+  imageClassName?: string;
   children?: React.ReactNode; // overlays (gradients etc.)
 }
 
@@ -22,7 +26,7 @@ interface Props {
  * Positioned portrait with a fade-in on load and an optional scroll-linked fade-out.
  * The outer element belongs to GSAP; the <Image> fade-in is plain CSS, so they never fight.
  */
-export function PortraitStage({ src, alt, sizes, className, objectPosition = "50% 30%", priority, scrollFade, children }: Props) {
+export function PortraitStage({ src, alt, sizes, className, objectPosition = "50% 30%", priority, scrollFade, blur, imageClassName, children }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const reduced = useReducedMotion();
@@ -64,8 +68,10 @@ export function PortraitStage({ src, alt, sizes, className, objectPosition = "50
         fill
         sizes={sizes}
         priority={priority}
+        placeholder={blur ? "blur" : undefined}
+        blurDataURL={blur}
         onLoad={() => setReady(true)}
-        className="portrait-img ambient-drift object-cover"
+        className={cn("portrait-img ambient-drift object-cover", imageClassName)}
         style={{ objectPosition }}
       />
       {children}

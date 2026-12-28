@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { artwork } from "@/content/artwork";
 import { contactLinks, futureProject, profile, projects } from "@/content/portfolio";
 import { themes } from "@/content/themes";
 import { HorizontalTrack } from "@/components/shared/HorizontalTrack";
@@ -8,11 +9,7 @@ import { FutureCard, ProjectCard } from "@/components/shared/ProjectCard";
 import { Reveal } from "@/components/shared/Reveal";
 import { ThemeScope } from "@/components/shared/ThemeScope";
 
-const IMG = {
-  portrait: "/images/artwork/aizen.svg",
-  plate: "/images/artwork/aizen.svg",
-  still: "/images/artwork/aizen.svg",
-} as const;
+const ART = artwork.aizen;
 
 const PAD = "px-5 sm:px-10 lg:px-[6vw]";
 
@@ -32,24 +29,39 @@ export function AizenLayout() {
 
 function Hero() {
   return (
-    <section className="relative isolate min-h-svh">
+    <section className="relative isolate lg:min-h-svh">
       <PortraitStage
-        src={IMG.portrait}
-        alt="Original pale-blue editorial artwork for the Aizen environment"
-        sizes="(min-width: 1024px) 62vw, 100vw"
-        objectPosition="50% 24%"
+        src={ART.hero.src}
+        alt="Sosuke Aizen in profile under a moonlit blue sky"
+        sizes="(min-width: 1024px) 64vw, 100vw"
+        objectPosition="50% 28%"
         priority
         scrollFade
-        className="absolute inset-x-0 top-0 -z-10 h-[56svh] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[62%]"
+        blur={ART.hero.blur}
+        className="absolute inset-x-0 top-0 -z-10 h-[32svh] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[64%]"
       >
-        {/* Turn the white art background into the page colour, then fade toward the copy. */}
-        <div className="absolute inset-0 bg-bg mix-blend-multiply" />
-        <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/15 to-transparent" />
-        <div className="absolute inset-0 hidden bg-linear-to-r from-bg via-bg/60 to-transparent lg:block" />
+        {/* Fade the still into the page colour on every edge. */}
+        <div className="absolute inset-0 bg-bg/25 mix-blend-screen lg:bg-bg/10" />
+        <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/10 to-transparent" />
+        <div className="absolute inset-0 hidden bg-linear-to-r from-bg via-bg/45 to-transparent lg:block" />
       </PortraitStage>
 
+      {/* Editorial rule lines and a caption block over the art (desktop). */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[64%] lg:block">
+        <div className="absolute inset-y-0 left-[24%] w-px bg-line" />
+        <div className="absolute inset-y-0 left-[50%] w-px bg-line" />
+        <div className="absolute inset-y-0 left-[76%] w-px bg-line" />
+      </div>
       <div
-        className={`relative z-10 mx-auto flex min-h-svh max-w-[1500px] flex-col justify-end pb-28 pt-[46svh] ${PAD} lg:justify-center lg:pb-24 lg:pt-16`}
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-12 right-[6vw] z-0 hidden border-l-2 border-accent pl-4 lg:block"
+      >
+        <p className="font-display text-3xl font-bold leading-none">No. 01</p>
+        <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">Quiet editorial — 2026</p>
+      </div>
+
+      <div
+        className={`relative z-10 mx-auto flex max-w-[1500px] flex-col justify-end pb-[calc(8.5rem+env(safe-area-inset-bottom))] pt-[calc(32svh+2.5rem)] ${PAD} lg:min-h-svh lg:justify-center lg:pb-24 lg:pt-16`}
       >
         <Reveal className="mb-5 flex items-center gap-3 text-sm text-muted">
           <span className="h-px w-10 bg-accent" aria-hidden="true" />
@@ -58,6 +70,7 @@ function Hero() {
 
         <MaskedHeading
           as="h1"
+          effect="fade"
           lines={[themes.aizen.name]}
           immediate
           delay={150}
@@ -105,6 +118,7 @@ function Profile() {
         <div className="lg:col-span-7">
           <Reveal className="mb-4 text-sm text-muted">01 — Background</Reveal>
           <MaskedHeading
+            effect="fade"
             lines={["About"]}
             className="font-display text-6xl font-bold uppercase leading-[0.95] lg:text-8xl"
           />
@@ -133,13 +147,38 @@ function Profile() {
             <i />
             <i />
             <Image
-              src={IMG.plate}
-              alt="Original quiet editorial artwork for the Aizen profile"
+              src={ART.decor.src}
+              alt="Sosuke Aizen with glasses in front of dark red roses"
               fill
               sizes="(min-width: 1024px) 420px, 80vw"
+              placeholder="blur"
+              blurDataURL={ART.decor.blur}
+              loading="lazy"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-linear-to-t from-bg/40 via-transparent to-transparent" />
+            <figcaption className="absolute -bottom-7 left-0 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">
+              Plate I — The scholar
+            </figcaption>
+          </figure>
+
+          <figure className="relative ml-auto mt-16 w-full max-w-[240px]">
+            <div className="relative aspect-4/3 overflow-hidden border border-line">
+              <Image
+                src={ART.extra.src}
+                alt="Sosuke Aizen with a butterfly over his face and violet light"
+                fill
+                sizes="(min-width: 1024px) 240px, 60vw"
+                placeholder="blur"
+                blurDataURL={ART.extra.blur}
+                loading="lazy"
+                className="object-cover"
+                style={{ objectPosition: "50% 32%" }}
+              />
+            </div>
+            <figcaption className="mt-3 text-right text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">
+              Plate II — Illusion
+            </figcaption>
           </figure>
         </Reveal>
       </div>
@@ -157,9 +196,9 @@ function Projects() {
         <div className={`pb-8 lg:pb-6 ${PAD}`}>
           <ImageText
             text="Projects"
-            src={IMG.still}
-            position="50% 30%"
-            tint="linear-gradient(180deg, rgba(29,91,203,.34), rgba(14,27,51,.42))"
+            src={ART.text.src}
+            position="50% 55%"
+            tint="linear-gradient(180deg, rgba(24,52,112,.3), rgba(12,26,54,.38))"
             className="font-display text-[clamp(2.75rem,15vw,7rem)] font-bold uppercase leading-[0.95] lg:text-[clamp(5rem,10vw,10rem)]"
           />
           <p className="mt-3 max-w-[48ch] text-muted">Keep scrolling to move through the projects, or swipe on a touch screen.</p>
@@ -176,11 +215,12 @@ function Projects() {
 
 function Contact() {
   return (
-    <section id="contact" className={`border-t border-line pb-32 pt-24 lg:pt-36 ${PAD}`}>
+    <section id="contact" className={`border-t border-line pb-[calc(8rem+env(safe-area-inset-bottom))] pt-24 lg:pt-36 ${PAD}`}>
       <div className="mx-auto grid max-w-[1300px] gap-12 lg:grid-cols-12 lg:items-end">
         <MaskedHeading
+          effect="fade"
           lines={["Get in", "touch"]}
-          className="font-display text-[clamp(4.5rem,18vw,8rem)] font-bold uppercase leading-[0.9] lg:col-span-5 lg:text-[clamp(5rem,9vw,9rem)]"
+          className="font-display text-[clamp(4rem,18vw,8rem)] font-bold uppercase leading-[0.9] lg:col-span-5 lg:text-[clamp(5rem,9vw,9rem)]"
         />
         <ul className="divide-y divide-line border-y border-line lg:col-span-7">
           {contactLinks.filter((link) => link.href).map((l) => (

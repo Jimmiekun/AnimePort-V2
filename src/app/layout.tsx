@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 };
 
 const NOSCRIPT_CSS =
-  ".reveal{opacity:1!important}.mask-line>span{transform:none!important}.portrait-img{opacity:1!important;transform:none!important}.redact::after{transform:scaleX(0)!important}";
+  ".reveal{opacity:1!important}.mask-line>.mask-inner{transform:none!important;opacity:1!important}.portrait-img{opacity:1!important;transform:none!important}.redact::after{transform:scaleX(0)!important}";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
