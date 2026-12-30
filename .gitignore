@@ -10,6 +10,3 @@ next-env.d.ts
 # Local artwork working files; not served by the site.
 artwork-candidates/
 screenshots/
-
-# Local preview only: no verified public reuse licence yet. Do not commit.
-public/images/characters/
