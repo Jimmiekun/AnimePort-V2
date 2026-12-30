@@ -21,11 +21,6 @@ export function themeVars(theme: CharacterTheme): CSSProperties {
     "--font-body-stack": theme.fonts.body,
     "--font-label-stack": theme.typography.label,
     "--ease-perspective": theme.motion.ease,
-    "--motion-speed": String(theme.motion.speed),
-    "--reveal-parallax": String(theme.motion.parallax),
-    "--reveal-tilt": `${theme.motion.tilt}deg`,
-    "--display-scale": String(theme.typography.scale),
-    "--display-tracking": `${theme.typography.tracking}em`,
     colorScheme: theme.scheme,
   } as CSSProperties;
 }

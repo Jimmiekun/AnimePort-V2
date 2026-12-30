@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { MouseEvent } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 import type { CharacterTheme } from "@/content/themes";
 import { goToExperience } from "@/lib/navigate";
 import { cn } from "@/lib/utils";
@@ -23,7 +23,7 @@ const BACKDROPS: Record<string, string> = {
   maki: "repeating-linear-gradient(135deg, transparent 0 22px, color-mix(in srgb, var(--accent) 16%, transparent) 22px 24px), linear-gradient(200deg, color-mix(in srgb, var(--strong) 42%, transparent), transparent 60%)",
 };
 
-export function GatewayPanel({ theme }: { theme: CharacterTheme }) {
+export function GatewayPanel({ theme, index = 0 }: { theme: CharacterTheme; index?: number }) {
   const router = useRouter();
   const href = `/${theme.id}`;
 
@@ -34,7 +34,11 @@ export function GatewayPanel({ theme }: { theme: CharacterTheme }) {
   };
 
   return (
-    <li className="group relative flex-1 transition-[flex-grow] duration-700 ease-cine lg:focus-within:grow-[2.3] lg:hover:grow-[2.3]">
+    <li
+      data-theme={theme.id}
+      style={{ "--i": index } as CSSProperties}
+      className="gateway-panel group relative flex-1 transition-[flex-grow] duration-700 ease-cine lg:focus-within:grow-[2.3] lg:hover:grow-[2.3]"
+    >
       <ThemeScope theme={theme} className="h-full">
         <Link
           href={href}
@@ -50,7 +54,7 @@ export function GatewayPanel({ theme }: { theme: CharacterTheme }) {
                 priority
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className={cn(
-                  "object-cover opacity-75 transition-[opacity,transform] duration-700 group-hover:opacity-100 group-hover:scale-[1.02]",
+                  "gateway-img object-cover opacity-75 group-hover:opacity-100 group-focus-within:opacity-100",
                   GATEWAY_IMAGES[theme.id].blend && "mix-blend-multiply",
                 )}
                 style={{ objectPosition: GATEWAY_IMAGES[theme.id].position }}
@@ -62,9 +66,18 @@ export function GatewayPanel({ theme }: { theme: CharacterTheme }) {
           )}
           <div className="relative z-10">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">{theme.layoutName}</p>
-            <span className="block font-display text-5xl font-black uppercase leading-none lg:text-6xl">{theme.name}</span>
+            <span className="gateway-title block font-display text-5xl font-black uppercase leading-none lg:text-6xl">
+              {theme.name}
+            </span>
             <p className="mt-3 max-w-[28ch] text-sm leading-relaxed text-muted">{theme.blurb}</p>
-            <p className="mt-3 text-sm font-semibold text-accent">{theme.status === "ready" ? "Open" : "Coming soon"}</p>
+            <p className="mt-3 text-sm font-semibold text-accent">
+              <span className="gateway-open">
+                {theme.status === "ready" ? "Open" : "Coming soon"}
+                <span className="gateway-arrow" aria-hidden="true">
+                  &rarr;
+                </span>
+              </span>
+            </p>
           </div>
         </Link>
       </ThemeScope>

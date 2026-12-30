@@ -2,11 +2,13 @@ import Image from "next/image";
 import { artwork } from "@/content/artwork";
 import { contactLinks, futureProject, profile, projects } from "@/content/portfolio";
 import { themes } from "@/content/themes";
+import { MegumiApproach } from "@/components/approach/MegumiApproach";
 import { HorizontalTrack } from "@/components/shared/HorizontalTrack";
 import { ImageText, MaskedHeading } from "@/components/shared/MaskedHeading";
 import { PortraitStage } from "@/components/shared/PortraitStage";
 import { FutureCard, ProjectCard } from "@/components/shared/ProjectCard";
 import { Reveal } from "@/components/shared/Reveal";
+import { ScrollIndex } from "@/components/shared/ScrollIndex";
 import { ThemeScope } from "@/components/shared/ThemeScope";
 import { cn } from "@/lib/utils";
 
@@ -20,11 +22,22 @@ const PANEL_BG = "border border-line bg-linear-to-b from-panel via-panel to-bg";
 /* Megumi: shadow panels. Layered slabs rise out of midnight blue behind each section. */
 export function MegumiLayout() {
   return (
-    <ThemeScope theme={themes.megumi} page className="relative overflow-hidden">
+    <ThemeScope theme={themes.megumi} page className="relative overflow-x-clip">
+      <ScrollIndex
+        variant="pill"
+        ariaLabel="Sections"
+        items={[
+          { id: "profile", label: "About", index: "01" },
+          { id: "projects", label: "Work", index: "02" },
+          { id: "approach", label: "Approach", index: "03" },
+          { id: "contact", label: "Contact", index: "04" },
+        ]}
+      />
       <main id="content">
         <Hero />
         <Profile />
         <Projects />
+        <MegumiApproach />
         <Contact />
       </main>
     </ThemeScope>
@@ -93,11 +106,11 @@ function Hero() {
           <Reveal delay={300} className="lg:col-span-6">
             <p className="max-w-[26ch] text-2xl leading-snug sm:text-3xl">{profile.tagline}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#projects" className="bg-strong px-6 py-3 font-semibold text-on-strong transition-colors hover:bg-accent hover:text-bg">
-                View projects
+              <a href="#projects" className="cta cta-solid bg-strong px-6 py-3 font-semibold text-on-strong">
+                <span>View projects</span>
               </a>
-              <a href="#contact" className="border border-line px-6 py-3 font-semibold transition-colors hover:border-accent hover:text-accent">
-                Contact
+              <a href="#contact" className="cta cta-ghost border border-line px-6 py-3 font-semibold">
+                <span>Contact</span>
               </a>
             </div>
           </Reveal>
@@ -135,7 +148,7 @@ function Profile() {
 
       <div className="mx-auto grid max-w-[1300px] gap-14 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-4">
-          <figure className="brackets relative mx-auto aspect-square w-full max-w-[400px] lg:mx-0">
+          <figure className="brackets art-frame relative mx-auto aspect-square w-full max-w-[400px] lg:mx-0">
             <i />
             <i />
             <i />
@@ -226,7 +239,7 @@ function Contact() {
             className="font-display text-[clamp(4rem,18vw,8rem)] font-black uppercase leading-[0.9] lg:text-[clamp(5rem,9vw,9rem)]"
           />
           <Reveal delay={150} className="mt-10 hidden max-w-[280px] lg:block">
-            <figure className="relative aspect-4/5 overflow-hidden border border-line">
+            <figure className="art-frame relative aspect-4/5 overflow-hidden border border-line">
               <Image
                 src={ART.extra.src}
                 alt="Megumi Fushiguro in a dark suit against a deep red room"
@@ -250,7 +263,7 @@ function Contact() {
                 href={l.href}
                 target={l.href.startsWith("http") ? "_blank" : undefined}
                 rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5 text-xl transition-colors hover:text-accent"
+                className="contact-link group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5 text-xl hover:text-accent"
               >
                 <span className="text-muted group-hover:text-accent">{l.label}</span>
                 <span className="break-all underline decoration-accent decoration-2 underline-offset-4">{l.handle}</span>

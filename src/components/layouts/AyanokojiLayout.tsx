@@ -2,14 +2,17 @@ import Image from "next/image";
 import { artwork } from "@/content/artwork";
 import { contactLinks, profile, projects, type Project } from "@/content/portfolio";
 import { themes } from "@/content/themes";
+import { AyanokojiApproach } from "@/components/approach/AyanokojiApproach";
 import { ImageText, MaskedHeading } from "@/components/shared/MaskedHeading";
 import { PortraitStage } from "@/components/shared/PortraitStage";
 import { Reveal } from "@/components/shared/Reveal";
+import { ScrollIndex } from "@/components/shared/ScrollIndex";
 import { ThemeScope } from "@/components/shared/ThemeScope";
 
 const ART = artwork.ayanokoji;
 
-const PAD = "px-5 sm:px-10 lg:px-[6vw]";
+/* Extra left room on desktop for the evidence rail and its hover labels. */
+const PAD = "px-5 sm:px-10 lg:pl-[9vw] lg:pr-[6vw]";
 
 const STATUS: Record<Project["status"], string> = {
   live: "Live",
@@ -22,9 +25,20 @@ const STATUS: Record<Project["status"], string> = {
 export function AyanokojiLayout() {
   return (
     <ThemeScope theme={themes.ayanokoji} page className="relative">
+      <ScrollIndex
+        variant="rail"
+        ariaLabel="File index"
+        items={[
+          { id: "profile", label: "About", index: "01" },
+          { id: "approach", label: "Approach", index: "02" },
+          { id: "projects", label: "Case files", index: "03" },
+          { id: "contact", label: "Contact", index: "04" },
+        ]}
+      />
       <main id="content">
         <Hero />
         <Profile />
+        <AyanokojiApproach />
         <Projects />
         <Contact />
       </main>
@@ -42,7 +56,7 @@ function Hero() {
       </div>
 
       {/* Evidence plate: a framed crop on phones, a tall plate on the right on desktop. */}
-      <figure className="brackets absolute inset-x-5 top-6 z-0 h-[30svh] sm:inset-x-10 lg:inset-x-auto lg:left-auto lg:right-[6vw] lg:top-1/2 lg:h-[72svh] lg:w-[36vw] lg:-translate-y-1/2">
+      <figure className="brackets art-frame absolute inset-x-5 top-6 z-0 h-[30svh] sm:inset-x-10 lg:inset-x-auto lg:left-auto lg:right-[6vw] lg:top-1/2 lg:h-[72svh] lg:w-[36vw] lg:-translate-y-1/2">
         <i />
         <i />
         <i />
@@ -72,21 +86,24 @@ function Hero() {
       </figure>
 
       <div
-        className={`relative z-10 mx-auto w-full max-w-[1500px] pb-[calc(8.5rem+env(safe-area-inset-bottom))] pt-[calc(30svh+4rem)] lg:flex lg:min-h-svh lg:max-w-none lg:flex-col lg:justify-center lg:pb-24 lg:pt-16 ${PAD}`}
+        className={`pointer-events-none relative z-10 mx-auto w-full max-w-[1500px] pb-[calc(8.5rem+env(safe-area-inset-bottom))] pt-[calc(30svh+4rem)] lg:flex lg:min-h-svh lg:max-w-none lg:flex-col lg:justify-center lg:pb-24 lg:pt-16 ${PAD}`}
       >
-        <div className="lg:max-w-[54vw] xl:max-w-[820px]">
+        <div className="pointer-events-auto lg:max-w-[48vw]">
           <nav
-            aria-label="File index"
+            aria-label="File shortcuts"
             className="mb-10 hidden items-center gap-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted lg:flex"
           >
             <a href="#profile" className="transition-colors hover:text-accent">
               01 About
             </a>
+            <a href="#approach" className="transition-colors hover:text-accent">
+              02 Approach
+            </a>
             <a href="#projects" className="transition-colors hover:text-accent">
-              02 Projects
+              03 Projects
             </a>
             <a href="#contact" className="transition-colors hover:text-accent">
-              03 Contact
+              04 Contact
             </a>
           </nav>
 
@@ -129,11 +146,11 @@ function Hero() {
             </dl>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#projects" className="bg-strong px-6 py-3 font-semibold text-on-strong transition-colors hover:bg-accent hover:text-bg">
-                View projects
+              <a href="#projects" className="cta cta-solid bg-strong px-6 py-3 font-semibold text-on-strong">
+                <span>View projects</span>
               </a>
-              <a href="#contact" className="border border-line px-6 py-3 font-semibold transition-colors hover:border-accent hover:text-accent">
-                Contact
+              <a href="#contact" className="cta cta-ghost border border-line px-6 py-3 font-semibold">
+                <span>Contact</span>
               </a>
             </div>
           </Reveal>
@@ -148,7 +165,7 @@ function Profile() {
     <section id="profile" className={`relative border-t border-line py-20 lg:py-32 ${PAD}`}>
       <div className="mx-auto grid max-w-[1300px] gap-14 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-5 lg:pt-12">
-          <figure className="brackets relative mx-auto aspect-square w-full max-w-[420px] lg:mx-0">
+          <figure className="brackets art-frame group relative mx-auto aspect-square w-full max-w-[420px] lg:mx-0">
             <i />
             <i />
             <i />
@@ -169,7 +186,7 @@ function Profile() {
             </figcaption>
           </figure>
 
-          <figure className="relative mx-auto mt-14 w-full max-w-[300px] border border-line bg-fg/5 p-2 lg:mx-0">
+          <figure className="art-frame relative mx-auto mt-14 w-full max-w-[300px] border border-line bg-fg/5 p-2 lg:mx-0">
             <Image
               src={ART.extra.src}
               alt="Kiyotaka Ayanokoji character reference sheet with three expressions"
@@ -226,7 +243,7 @@ function Projects() {
       <div className="mx-auto max-w-[1300px]">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
           <div>
-            <Reveal className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">02 — Case files</Reveal>
+            <Reveal className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">03 — Case files</Reveal>
             <ImageText
               text="Case files"
               src={ART.text.src}
@@ -244,9 +261,9 @@ function Projects() {
           {projects.map((p, i) => (
             <li key={p.id} className="border-b border-line">
               <Reveal>
-                <article className="group grid gap-5 py-7 lg:grid-cols-12 lg:items-start lg:gap-8">
+                <article className="dossier-row group grid gap-5 py-7 lg:grid-cols-12 lg:items-start lg:gap-8">
                   <div className="flex items-center gap-3 lg:col-span-2 lg:flex-col lg:items-start lg:gap-2">
-                    <span className="font-display text-4xl font-black leading-none text-accent">
+                    <span className="dossier-num font-display text-4xl font-black leading-none text-accent">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
@@ -262,7 +279,7 @@ function Projects() {
                     {p.stack.length ? (
                       <ul aria-label="Technology stack" className="mt-4 flex flex-wrap gap-2">
                         {p.stack.map((item) => (
-                          <li key={item} className="border border-line px-2 py-1 text-xs text-muted">
+                          <li key={item} className="dossier-chip border border-line px-2 py-1 text-xs text-muted">
                             {item}
                           </li>
                         ))}
@@ -276,7 +293,7 @@ function Projects() {
                         href={p.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-semibold text-fg underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent"
+                        className="inline-link text-sm font-semibold text-fg"
                       >
                         Live site<span className="sr-only"> (opens in a new tab)</span>
                       </a>
@@ -286,7 +303,7 @@ function Projects() {
                         href={p.sourceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-semibold text-fg underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent"
+                        className="inline-link text-sm font-semibold text-fg"
                       >
                         Source code<span className="sr-only"> (opens in a new tab)</span>
                       </a>
@@ -310,7 +327,7 @@ function Contact() {
     >
       <div className="mx-auto grid max-w-[1300px] gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-5">
-          <Reveal className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">03 — End of file</Reveal>
+          <Reveal className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">04 — End of file</Reveal>
           <MaskedHeading
             effect="snap"
             lines={["Get in", "touch"]}
@@ -326,7 +343,7 @@ function Contact() {
                   href={l.href}
                   target={l.href.startsWith("http") ? "_blank" : undefined}
                   rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5 text-xl transition-colors hover:text-accent"
+                  className="contact-link group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5 text-xl hover:text-accent"
                 >
                   <span className="text-muted group-hover:text-accent">{l.label}</span>
                   <span className="break-all underline decoration-accent decoration-2 underline-offset-4">{l.handle}</span>

@@ -16,8 +16,8 @@ export default function Gateway() {
         <h1 className="text-sm text-neutral-400">Pick a perspective</h1>
       </header>
       <ul className="flex flex-1 flex-col lg:flex-row">
-        {characterIds.map((id) => (
-          <GatewayPanel key={id} theme={themes[id]} />
+        {characterIds.map((id, index) => (
+          <GatewayPanel key={id} theme={themes[id]} index={index} />
         ))}
       </ul>
     </main>

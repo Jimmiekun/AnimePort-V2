@@ -22,6 +22,18 @@ export interface ContactLink {
   href: string; // Empty until a verified URL is available.
 }
 
+export interface ApproachStep {
+  id: string;
+  title: string;
+  summary: string;
+  practices: string[];
+}
+
+export interface ApproachContent {
+  intro: string;
+  steps: ApproachStep[];
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -46,6 +58,73 @@ export const profile: Profile = {
     "I'm a self-taught developer based in Lagos, Nigeria. I learn by building real projects.",
   ],
   skills: ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "GSAP"],
+};
+
+export const approach: ApproachContent = {
+  intro:
+    "AI assistants are part of my workflow from the first outline to the final review. They help me move faster, but I stay responsible for the plan, the code and the result. These are the six steps I use to design, build, test and improve each product.",
+  steps: [
+    {
+      id: "plan",
+      title: "Plan the problem",
+      summary: "I start with the problem and the main action, not with the page.",
+      practices: [
+        "Define the user, the one main job and what is out of scope.",
+        "Ask AI for options, risks and missing questions; I choose the direction.",
+        "Write the sections, copy and links before styling begins.",
+      ],
+    },
+    {
+      id: "design",
+      title: "Decide the interface",
+      summary: "I shape hierarchy first and add decoration later.",
+      practices: [
+        "Set layout, type scale, spacing and colour roles for desktop and phone.",
+        "Check contrast, focus states, reading order and reduced motion early.",
+        "Use AI for critique and alternatives, then make the final call myself.",
+      ],
+    },
+    {
+      id: "build",
+      title: "Build in small pieces",
+      summary: "I keep components small and read every line that ships.",
+      practices: [
+        "Keep copy in one content file and shared tokens for colour, type and motion.",
+        "Ask AI to draft a component, then read it, rename it and cut what is not needed.",
+        "Build the simple version first; add motion after the layout works.",
+      ],
+    },
+    {
+      id: "debug",
+      title: "Debug the cause",
+      summary: "I reproduce a problem before I change any code.",
+      practices: [
+        "Check the real page in a browser at desktop and phone widths.",
+        "Use AI to narrow the cause, then fix it at the source, not at the symptom.",
+        "Keep one problem per change so regressions are easy to spot.",
+      ],
+    },
+    {
+      id: "test",
+      title: "Test like a user",
+      summary: "A passing build is one check, not proof that the product works.",
+      practices: [
+        "Run typecheck, tests and a production build.",
+        "Try mouse, keyboard, touch width, settings and reduced motion by hand.",
+        "Confirm every link, image and section works, and record what was not tested.",
+      ],
+    },
+    {
+      id: "refine",
+      title: "Refine and cut",
+      summary: "I remove noise until the main point is clear.",
+      practices: [
+        "Compare screens side by side and remove dead code, unused styles and duplicate rules.",
+        "Tune motion, easing and spacing so each view feels like one system.",
+        "Ask AI for a fresh review, then verify each warning before changing code.",
+      ],
+    },
+  ],
 };
 
 const githubLink: ContactLink = {

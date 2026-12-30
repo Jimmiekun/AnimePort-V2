@@ -60,8 +60,12 @@ export function PortraitStage({ src, alt, sizes, className, objectPosition = "50
     };
   }, [scrollFade, reduced]);
 
+  // `fill` needs a positioned parent. Respect a position class from the caller
+  // (the hero stages are `absolute`) so the wrapper never overrides it.
+  const hasPosition = /(?:^|\s)(?:absolute|fixed|sticky|relative)(?:\s|$)/.test(className ?? "");
+
   return (
-    <div ref={wrap} data-ready={ready} className={cn("overflow-hidden", className)}>
+    <div ref={wrap} data-ready={ready} className={cn(!hasPosition && "relative", "overflow-hidden", className)}>
       <Image
         src={src}
         alt={alt}

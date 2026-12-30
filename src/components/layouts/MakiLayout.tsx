@@ -2,15 +2,17 @@ import Image from "next/image";
 import { artwork } from "@/content/artwork";
 import { contactLinks, profile, projects, type Project } from "@/content/portfolio";
 import { themes } from "@/content/themes";
+import { MakiApproach } from "@/components/approach/MakiApproach";
 import { ImageText, MaskedHeading } from "@/components/shared/MaskedHeading";
 import { PortraitStage } from "@/components/shared/PortraitStage";
 import { Reveal } from "@/components/shared/Reveal";
+import { ScrollIndex } from "@/components/shared/ScrollIndex";
 import { ThemeScope } from "@/components/shared/ThemeScope";
 import { cn } from "@/lib/utils";
 
 const ART = artwork.maki;
 
-const PAD = "px-5 sm:px-10 lg:px-[6vw]";
+const PAD = "pl-5 pr-11 sm:pl-10 sm:pr-12 lg:px-[6vw]";
 
 const STATUS: Record<Project["status"], string> = {
   live: "Live",
@@ -23,10 +25,21 @@ const STATUS: Record<Project["status"], string> = {
 export function MakiLayout() {
   return (
     <ThemeScope theme={themes.maki} page className="relative">
+      <ScrollIndex
+        variant="edge"
+        ariaLabel="Sections"
+        items={[
+          { id: "projects", label: "Work", index: "01" },
+          { id: "profile", label: "About", index: "02" },
+          { id: "approach", label: "Approach", index: "03" },
+          { id: "contact", label: "Contact", index: "04" },
+        ]}
+      />
       <main id="content">
         <Hero />
         <Projects />
         <Profile />
+        <MakiApproach />
         <Contact />
       </main>
     </ThemeScope>
@@ -113,17 +126,11 @@ function Hero() {
             </Reveal>
 
             <Reveal delay={500} className="mt-7 flex flex-wrap gap-3">
-              <a
-                href="#projects"
-                className="bg-accent px-6 py-3 font-semibold text-bg transition-colors hover:bg-fg"
-              >
-                View projects
+              <a href="#projects" className="cta cta-solid bg-accent px-6 py-3 font-semibold text-bg">
+                <span>View projects</span>
               </a>
-              <a
-                href="#contact"
-                className="border border-line bg-bg/50 px-6 py-3 font-semibold text-fg backdrop-blur-sm transition-colors hover:border-accent hover:text-accent"
-              >
-                Contact
+              <a href="#contact" className="cta cta-ghost border border-line bg-bg/50 px-6 py-3 font-semibold text-fg backdrop-blur-sm">
+                <span>Contact</span>
               </a>
             </Reveal>
           </div>
@@ -160,13 +167,13 @@ function PosterCard({ project, index, wide = false }: { project: Project; index:
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden border border-line bg-panel/70 transition-colors hover:border-accent/60",
+        "poster-card group relative flex h-full flex-col overflow-hidden border border-line bg-panel/70",
         wide && "lg:grid lg:grid-cols-2",
       )}
     >
       <div
         className={cn(
-          "relative overflow-hidden bg-bg",
+          "poster-media relative overflow-hidden bg-bg",
           wide ? "aspect-[16/10] border-b border-line lg:aspect-auto lg:min-h-[340px] lg:border-b-0 lg:border-r" : "aspect-[16/10] border-b border-line",
         )}
       >
@@ -176,17 +183,17 @@ function PosterCard({ project, index, wide = false }: { project: Project; index:
           fill
           unoptimized
           sizes={wide ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 640px) 50vw, 100vw"}
-          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+          className="object-cover object-top"
         />
-        <span className="absolute left-4 top-4 bg-strong px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-on-strong">
+        <span className="poster-status absolute left-4 top-4 bg-strong px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-on-strong">
           {STATUS[project.status]}
         </span>
-        <span className="absolute right-4 top-2 font-display text-5xl font-black leading-none text-fg/85 sm:text-6xl">
+        <span className="poster-num absolute right-4 top-2 font-display text-5xl font-black leading-none text-fg/85 sm:text-6xl">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
-        <h3 className="font-display text-4xl font-black uppercase leading-[0.9] tracking-tight lg:text-5xl">{project.title}</h3>
+        <h3 className="poster-title font-display text-4xl font-black uppercase leading-[0.9] tracking-tight lg:text-5xl">{project.title}</h3>
         <p className="text-[0.95rem] leading-relaxed text-muted">{project.summary}</p>
         {project.stack.length ? (
           <ul aria-label="Technology stack" className="flex flex-wrap gap-2">
@@ -204,7 +211,7 @@ function PosterCard({ project, index, wide = false }: { project: Project; index:
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-fg underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent"
+                className="inline-link text-sm font-semibold text-fg"
               >
                 Live site<span className="sr-only"> (opens in a new tab)</span>
               </a>
@@ -214,7 +221,7 @@ function PosterCard({ project, index, wide = false }: { project: Project; index:
                 href={project.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-fg underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent"
+                className="inline-link text-sm font-semibold text-fg"
               >
                 Source code<span className="sr-only"> (opens in a new tab)</span>
               </a>
@@ -246,7 +253,7 @@ function Projects() {
           </p>
         </div>
 
-        <figure className="relative mb-8 aspect-21/9 w-full overflow-hidden border border-line sm:aspect-21/7">
+        <figure className="art-frame relative mb-8 aspect-21/9 w-full overflow-hidden border border-line sm:aspect-21/7">
           <Image
             src={ART.extra.src}
             alt="Maki Zenin wrapping her hand in bandages against a blue sea wall"
@@ -296,7 +303,7 @@ function Profile() {
           </Reveal>
 
           <Reveal delay={300} className="mt-12 w-full max-w-[300px]">
-            <figure className="relative aspect-3/4 overflow-hidden border-2 border-line">
+            <figure className="art-frame relative aspect-3/4 overflow-hidden border-2 border-line">
               <Image
                 src={ART.decor.src}
                 alt="Maki Zenin in athletic wear, arms crossed"
@@ -320,9 +327,11 @@ function Profile() {
             <h3 className="font-display text-3xl font-black uppercase leading-none lg:text-4xl">Toolkit</h3>
             <ul className="mt-5 divide-y divide-line border-y-2 border-line">
               {profile.skills.map((s, i) => (
-                <li key={`${s}-${i}`} className="flex items-baseline justify-between gap-4 py-3">
+                <li key={`${s}-${i}`} className="skill-row flex items-baseline justify-between gap-4 py-3">
                   <span className="font-display text-2xl uppercase tracking-wide sm:text-3xl">{s}</span>
-                  <span className="text-xs tabular-nums text-muted">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="skill-mark border border-line px-1.5 py-0.5 text-xs tabular-nums text-muted">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -339,7 +348,7 @@ function Contact() {
       <div className={`py-20 lg:py-28 ${PAD}`}>
         <div className="mx-auto grid max-w-[1300px] gap-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-5">
-            <Reveal className="mb-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-on-strong/80">04 — Contact</Reveal>
+            <Reveal className="mb-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-on-strong/80">05 — Contact</Reveal>
             <MaskedHeading
               effect="cut"
               lines={["Get in", "touch"]}
@@ -355,7 +364,7 @@ function Contact() {
                     href={l.href}
                     target={l.href.startsWith("http") ? "_blank" : undefined}
                     rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5 text-xl transition-colors hover:text-bg"
+                    className="contact-link group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5 text-xl hover:text-bg"
                   >
                     <span className="text-on-strong/80 group-hover:text-bg">{l.label}</span>
                     <span className="break-all underline decoration-on-strong decoration-2 underline-offset-4">{l.handle}</span>

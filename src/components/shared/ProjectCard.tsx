@@ -14,6 +14,7 @@ const STATUS: Record<Project["status"], string> = {
 
 const CARD_WIDTH = "w-[82vw] max-w-[430px] shrink-0 sm:w-[410px] lg:w-[min(28vw,430px)]";
 
+/** Megumi's depth-stack card: a glass slab over two shadow panels. */
 export function ProjectCard({ project }: { project: Project }) {
   const cardRef = useRef<HTMLElement>(null);
   const frameRef = useRef<number | null>(null);
@@ -69,16 +70,16 @@ export function ProjectCard({ project }: { project: Project }) {
   };
 
   return (
-    <div data-card className={cn("project-card-parallax relative", CARD_WIDTH)}>
+    <div data-card className={cn("project-card-parallax depth-card relative", CARD_WIDTH)}>
       <article
         ref={cardRef}
         data-effects={effectsEnabled ? "true" : "false"}
         onPointerEnter={onPointerEnter}
         onPointerMove={onPointerMove}
         onPointerLeave={resetEffects}
-        className="project-card-tilt surface-glass flex h-full flex-col overflow-hidden"
+        className="project-card-tilt surface-glass relative z-10 flex h-full flex-col overflow-hidden"
       >
-        <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg">
+        <div className="depth-media relative aspect-[16/10] overflow-hidden border-b border-line bg-bg">
           {project.screenshot ? (
             <Image
               src={project.screenshot}
@@ -90,33 +91,34 @@ export function ProjectCard({ project }: { project: Project }) {
           ) : (
             <Image src="/images/projects/in-development.svg" alt={project.screenshotAlt} fill unoptimized sizes="440px" className="object-cover" />
           )}
-          <span className="absolute left-4 top-4 border border-accent/70 bg-bg/85 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-accent backdrop-blur-sm">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-t from-panel/70 via-transparent to-transparent" />
+          <span className="depth-pill absolute left-4 top-4 border border-accent/60 bg-bg/85 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-accent backdrop-blur-sm">
             {STATUS[project.status]}
           </span>
         </div>
         <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
-          <h3 className="font-display text-4xl font-black uppercase leading-[0.9] tracking-tight">
+          <h3 className="depth-title font-display text-4xl font-black uppercase leading-[0.9] tracking-tight">
             {project.title}
           </h3>
-          <p className="text-[0.95rem] leading-relaxed text-muted">
-            {project.summary}
-          </p>
+          <p className="text-[0.95rem] leading-relaxed text-muted">{project.summary}</p>
           {project.stack.length ? (
             <ul aria-label="Technology stack" className="flex flex-wrap gap-2">
               {project.stack.map((item) => (
-                <li key={item} className="border border-line px-2 py-1 text-xs text-muted">{item}</li>
+                <li key={item} className="depth-pill border border-line bg-panel/60 px-2.5 py-1 text-xs text-muted">
+                  {item}
+                </li>
               ))}
             </ul>
           ) : null}
           {project.liveUrl || project.sourceUrl ? (
-            <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-3">
+            <div className="mt-auto flex flex-wrap gap-2 pt-3">
               {project.liveUrl ? (
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-fg underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent">
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-link text-sm font-semibold text-fg">
                   Live site<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : null}
               {project.sourceUrl ? (
-                <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-fg underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent">
+                <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-link text-sm font-semibold text-fg">
                   Source code<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : null}
@@ -131,8 +133,14 @@ export function ProjectCard({ project }: { project: Project }) {
 
 export function FutureCard({ title, text }: { title: string; text: string }) {
   return (
-    <article data-card className={cn("flex flex-col justify-end gap-3 border border-dashed border-line p-6", CARD_WIDTH)}>
-      <span className="w-fit -rotate-2 border border-line px-2 py-0.5 text-xs font-semibold text-muted">Future</span>
+    <article
+      data-card
+      className={cn(
+        "flex flex-col justify-end gap-3 rounded-[26px] border border-dashed border-line bg-panel/40 p-6",
+        CARD_WIDTH,
+      )}
+    >
+      <span className="depth-pill w-fit border border-line px-2.5 py-0.5 text-xs font-semibold text-muted">Future</span>
       <h3 className="font-display text-4xl font-bold uppercase leading-none tracking-wide text-muted">{title}</h3>
       <p className="text-[0.95rem] leading-relaxed text-muted">{text}</p>
     </article>

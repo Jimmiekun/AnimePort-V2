@@ -71,11 +71,6 @@ html[data-contrast="enhanced"] [data-theme] {
 }
 
 /* Graphics presets: CSS side of the budget declared in src/lib/graphics.ts. */
-html[data-graphics="low"] .atmosphere {
-  opacity: 0.5 !important;
-  filter: saturate(0.75);
-}
-
 html[data-graphics="low"] .ambient-drift {
   animation: none !important;
 }
@@ -131,25 +126,6 @@ html[data-motion="reduced"] *::after {
   to {
     opacity: 1;
   }
-}
-
-#experience-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0;
-  background: #050505;
-  transition: opacity 0.26s ease;
-}
-
-/* ---------- Scroll reveals (IntersectionObserver driven) ---------- */
-.reveal {
-  opacity: 0;
-  transition: opacity 1s var(--ease) var(--d, 0ms);
-}
-.reveal[data-in="true"] {
-  opacity: 1;
 }
 
 /* ---------- Text masking: one base clip, four perspective treatments ---------- */
@@ -321,11 +297,6 @@ html[data-motion="reduced"] *::after {
   -webkit-backdrop-filter: blur(18px);
 }
 
-.surface-strong {
-  background: var(--surface-strong);
-  border: 1px solid var(--line);
-}
-
 .ambient-drift {
   animation: ambient-drift 18s ease-in-out infinite alternate;
 }
@@ -389,12 +360,6 @@ html[data-motion="reduced"] *::after {
 .brackets > i:nth-child(2) { top: -8px; right: -8px; border-top-width: 2px; border-right-width: 2px; }
 .brackets > i:nth-child(3) { bottom: -8px; left: -8px; border-bottom-width: 2px; border-left-width: 2px; }
 .brackets > i:nth-child(4) { bottom: -8px; right: -8px; border-bottom-width: 2px; border-right-width: 2px; }
-
-/* Placeholder content marker. */
-.ph {
-  border-bottom: 1px dashed color-mix(in srgb, var(--fg) 45%, transparent);
-  color: color-mix(in srgb, var(--fg) 70%, var(--bg));
-}
 
 /* Thin scrollbar for the native (mobile / reduced-motion) project track. */
 .thin-scroll {
@@ -484,4 +449,2136 @@ html[data-motion="reduced"] *::after {
   .project-card-shine {
     opacity: 0 !important;
   }
+}
+
+/* ==========================================================================
+   Perspective interaction system
+   Each perspective declares its own ease, press response and motion character.
+   ========================================================================== */
+
+[data-theme="ayanokoji"] {
+  --ui-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --tap-y: 1px;
+  --tap-scale: 0.99;
+}
+[data-theme="megumi"] {
+  --ui-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --tap-y: 0px;
+  --tap-scale: 0.97;
+}
+[data-theme="aizen"] {
+  --ui-ease: cubic-bezier(0.33, 0.15, 0.15, 1);
+  --tap-y: 0px;
+  --tap-scale: 0.992;
+}
+[data-theme="maki"] {
+  --ui-ease: cubic-bezier(0.85, 0, 0.15, 1);
+  --tap-y: 2px;
+  --tap-scale: 0.99;
+}
+
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button {
+    transition:
+      color 0.34s var(--ui-ease, var(--ease)),
+      background-color 0.34s var(--ui-ease, var(--ease)),
+      border-color 0.34s var(--ui-ease, var(--ease)),
+      box-shadow 0.45s var(--ui-ease, var(--ease)),
+      opacity 0.3s ease,
+      transform 0.32s var(--ui-ease, var(--ease)),
+      text-decoration-color 0.3s ease,
+      letter-spacing 0.35s var(--ui-ease, var(--ease));
+  }
+  a:active,
+  button:active {
+    transform: translateY(var(--tap-y, 1px)) scale(var(--tap-scale, 0.985));
+    transition-duration: 0.08s;
+  }
+}
+
+/* Focus shapes: a square evidence mark, a soft ring, a thin rule, a hard slab. */
+[data-theme="megumi"] :focus-visible {
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+[data-theme="aizen"] :focus-visible {
+  outline-width: 1px;
+  outline-offset: 6px;
+}
+[data-theme="maki"] :focus-visible {
+  outline-width: 3px;
+  outline-offset: 4px;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* CTA language: sweep fill and press response differ per perspective. */
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cta > span {
+  position: relative;
+  z-index: 2;
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--cta-fill, var(--accent));
+  transition: transform 0.5s var(--ui-ease, var(--ease)), opacity 0.4s ease;
+}
+
+/* Ayanokoji: redaction bar wipes across from the left. */
+[data-theme="ayanokoji"] .cta::before {
+  transform: translateX(-101%);
+}
+[data-theme="ayanokoji"] .cta:hover::before,
+[data-theme="ayanokoji"] .cta:focus-visible::before {
+  transform: translateX(0);
+}
+[data-theme="ayanokoji"] .cta:hover,
+[data-theme="ayanokoji"] .cta:focus-visible {
+  color: var(--bg) !important;
+  border-color: var(--accent);
+}
+[data-theme="ayanokoji"] .cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+[data-theme="ayanokoji"] .cta:hover::after {
+  opacity: 1;
+}
+
+/* Megumi: pill lifts with a soft blue glow. */
+[data-theme="megumi"] .cta {
+  border-radius: 999px;
+}
+[data-theme="megumi"] .cta::before {
+  border-radius: inherit;
+  transform: scale(0.2);
+  opacity: 0;
+}
+[data-theme="megumi"] .cta:hover,
+[data-theme="megumi"] .cta:focus-visible {
+  transform: translateY(-2px);
+  color: var(--bg) !important;
+  border-color: var(--accent);
+  box-shadow: 0 12px 34px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+[data-theme="megumi"] .cta:hover::before,
+[data-theme="megumi"] .cta:focus-visible::before {
+  transform: scale(1);
+  opacity: 1;
+}
+[data-theme="megumi"] .cta:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Aizen: soft capsule; ink rises from below. */
+[data-theme="aizen"] .cta {
+  border-radius: 999px;
+}
+[data-theme="aizen"] .cta::before {
+  border-radius: inherit;
+  background: var(--strong);
+  transform: translateY(101%);
+}
+[data-theme="aizen"] .cta:hover,
+[data-theme="aizen"] .cta:focus-visible {
+  transform: translateY(-1px);
+  color: var(--on-strong) !important;
+  border-color: var(--strong);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--strong) 20%, transparent);
+}
+[data-theme="aizen"] .cta:hover::before,
+[data-theme="aizen"] .cta:focus-visible::before {
+  transform: translateY(0);
+}
+[data-theme="aizen"] .cta:active {
+  transform: translateY(0) scale(0.992);
+}
+
+/* Maki: hard slanted block with an offset slab shadow. */
+[data-theme="maki"] .cta {
+  transform: skewX(-3deg);
+}
+[data-theme="maki"] .cta > span {
+  transform: skewX(3deg);
+}
+[data-theme="maki"] .cta::before {
+  transform: translateY(101%);
+}
+[data-theme="maki"] .cta:hover,
+[data-theme="maki"] .cta:focus-visible {
+  transform: skewX(-3deg) translate(-3px, -3px);
+  color: var(--bg) !important;
+  border-color: var(--accent);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+[data-theme="maki"] .cta:hover::before,
+[data-theme="maki"] .cta:focus-visible::before {
+  transform: translateY(0);
+}
+[data-theme="maki"] .cta:active {
+  transform: skewX(-3deg) translate(0, 0);
+  box-shadow: 0 0 0 var(--accent);
+}
+
+/* Inline links with a directional arrow. */
+.inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.inline-link::after {
+  content: "\2192";
+  display: inline-block;
+  font-size: 0.9em;
+  text-decoration: none;
+  transition: transform 0.3s var(--ui-ease, var(--ease));
+}
+.inline-link:hover,
+.inline-link:focus-visible {
+  color: var(--accent);
+}
+.inline-link:hover::after,
+.inline-link:focus-visible::after {
+  transform: translateX(5px);
+}
+[data-theme="maki"] .inline-link::after {
+  content: "\2197";
+}
+
+/* Contact rows: an accent rule draws in under each row.
+   Each perspective adds its own motion on top of the shared base. */
+.contact-link {
+  position: relative;
+}
+.contact-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s var(--ui-ease, var(--ease));
+}
+.contact-link:hover::after,
+.contact-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+/* Ayanokoji: the whole row steps right like a file tab. */
+[data-theme="ayanokoji"] .contact-link {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+[data-theme="ayanokoji"] .contact-link::after {
+  height: 2px;
+}
+[data-theme="ayanokoji"] .contact-link:hover,
+[data-theme="ayanokoji"] .contact-link:focus-visible {
+  transform: translateX(6px);
+}
+[data-theme="ayanokoji"] .contact-link:active {
+  transform: translateX(2px) scale(0.99);
+}
+/* Megumi: the handle slides in toward its label. */
+[data-theme="megumi"] .contact-link > span:last-child {
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+[data-theme="megumi"] .contact-link:hover > span:last-child,
+[data-theme="megumi"] .contact-link:focus-visible > span:last-child {
+  transform: translateX(-6px);
+}
+[data-theme="megumi"] .contact-link::after {
+  height: 2px;
+  border-radius: 999px;
+}
+/* Aizen: the line breathes wider, like a pull quote. */
+[data-theme="aizen"] .contact-link {
+  transition: letter-spacing 0.45s cubic-bezier(0.33, 0.15, 0.15, 1), color 0.35s ease;
+}
+[data-theme="aizen"] .contact-link:hover,
+[data-theme="aizen"] .contact-link:focus-visible {
+  letter-spacing: 0.015em;
+}
+/* Maki: the handle slants, and the underline is a thick slab. */
+[data-theme="maki"] .contact-link > span:last-child {
+  transition: transform 0.3s cubic-bezier(0.85, 0, 0.15, 1);
+}
+[data-theme="maki"] .contact-link:hover > span:last-child,
+[data-theme="maki"] .contact-link:focus-visible > span:last-child {
+  transform: skewX(-5deg) translateX(-3px);
+}
+[data-theme="maki"] .contact-link::after {
+  height: 3px;
+  background: var(--on-strong);
+}
+
+/* Scroll reveals: one mechanism, four distinct entrances and exits.
+   Never clip the observed element itself: a zero-height clip hides it from
+   IntersectionObserver, so the reveal would never fire. */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s var(--ease-perspective, var(--ease)) var(--d, 0ms),
+    transform 1s var(--ease-perspective, var(--ease)) var(--d, 0ms);
+}
+.reveal[data-in="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ayanokoji: a crisp slide from the edge of the file. */
+[data-theme="ayanokoji"] .reveal {
+  transform: translateX(-26px);
+  transition-duration: 0.5s, 0.55s;
+}
+/* Megumi: panels rise and settle. */
+[data-theme="megumi"] .reveal {
+  transform: translateY(38px) scale(0.98);
+  transition-duration: 1.05s, 1.15s;
+}
+/* Aizen: slow ink dissolve. */
+[data-theme="aizen"] .reveal {
+  transform: translateY(14px);
+  transition-duration: 1.4s, 1.4s;
+}
+/* Maki: hard slanted step up from the baseline. */
+[data-theme="maki"] .reveal {
+  transform: translateY(30px) skewY(2.5deg);
+  transition-duration: 0.42s, 0.5s;
+}
+[data-theme] .reveal[data-in="true"] {
+  transform: none;
+}
+
+/* Art frames: each perspective touches its images in a different way.
+   No position rule here: figures keep their own layout (some are absolute). */
+.art-frame {
+  overflow: hidden;
+  transition: box-shadow 0.5s var(--ui-ease, var(--ease)), border-color 0.4s ease;
+}
+.art-frame img {
+  transition:
+    transform 1.3s var(--ui-ease, var(--ease)),
+    filter 0.8s ease,
+    opacity 1.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="ayanokoji"] .art-frame:hover img {
+    transform: scale(1.035);
+    filter: contrast(1.08) saturate(1.08);
+  }
+  [data-theme="ayanokoji"] .art-frame:hover .brackets > i:nth-child(1),
+  [data-theme="ayanokoji"] .art-frame.brackets:hover > i:nth-child(1) {
+    transform: translate(-5px, -5px);
+  }
+  [data-theme="ayanokoji"] .art-frame:hover .brackets > i:nth-child(2),
+  [data-theme="ayanokoji"] .art-frame.brackets:hover > i:nth-child(2) {
+    transform: translate(5px, -5px);
+  }
+  [data-theme="ayanokoji"] .art-frame:hover .brackets > i:nth-child(3),
+  [data-theme="ayanokoji"] .art-frame.brackets:hover > i:nth-child(3) {
+    transform: translate(-5px, 5px);
+  }
+  [data-theme="ayanokoji"] .art-frame:hover .brackets > i:nth-child(4),
+  [data-theme="ayanokoji"] .art-frame.brackets:hover > i:nth-child(4) {
+    transform: translate(5px, 5px);
+  }
+  [data-theme="megumi"] .art-frame:hover img {
+    transform: scale(1.06);
+    filter: brightness(1.14) saturate(1.05);
+  }
+  [data-theme="megumi"] .art-frame:hover {
+    box-shadow: 0 26px 70px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  [data-theme="aizen"] .art-frame:hover img {
+    transform: scale(1.035);
+    filter: saturate(1.06);
+  }
+  [data-theme="maki"] .art-frame:hover img {
+    transform: scale(1.06) rotate(-0.6deg);
+    filter: contrast(1.12) saturate(1.12) grayscale(0);
+  }
+}
+[data-theme="ayanokoji"] .brackets > i {
+  transition: transform 0.45s var(--ui-ease, var(--ease));
+}
+[data-theme="maki"] .art-frame img {
+  filter: grayscale(0.18) contrast(1.06);
+}
+
+/* Touch: pressing an image answers with the same treatment. */
+@media (hover: none) {
+  [data-theme="ayanokoji"] .art-frame:active img {
+    transform: scale(1.035);
+  }
+  [data-theme="megumi"] .art-frame:active img {
+    transform: scale(1.05);
+    filter: brightness(1.12);
+  }
+  [data-theme="aizen"] .art-frame:active img {
+    transform: scale(1.03);
+  }
+  [data-theme="maki"] .art-frame:active img {
+    transform: scale(1.05) rotate(-0.6deg);
+    filter: none;
+  }
+}
+
+/* Masked headings react on hover: ghost layers slide, letters breathe. */
+[data-theme="ayanokoji"] h1:hover .mask-inner,
+[data-theme="ayanokoji"] h2:hover .mask-inner {
+  letter-spacing: 0.005em;
+}
+[data-theme="megumi"] .mask-ghost {
+  transition:
+    transform 1.2s var(--ease-perspective, var(--ease)) var(--d, 0ms),
+    opacity 0.8s ease var(--d, 0ms);
+}
+[data-theme="megumi"] h1:hover .mask-ghost,
+[data-theme="megumi"] h2:hover .mask-ghost {
+  transform: translate(0.08em, -0.05em) rotate(-0.8deg);
+}
+[data-theme="aizen"] h1:hover .mask-inner,
+[data-theme="aizen"] h2:hover .mask-inner {
+  letter-spacing: 0.012em;
+}
+[data-theme="maki"] .mask-ghost {
+  transition:
+    transform 0.55s cubic-bezier(0.85, 0, 0.15, 1) var(--d, 0ms),
+    opacity 0.35s ease var(--d, 0ms);
+}
+[data-theme="maki"] h1:hover .mask-ghost,
+[data-theme="maki"] h2:hover .mask-ghost {
+  transform: translate(0.085em, -0.02em) skewX(-8deg);
+}
+
+/* Page entrances and the transition veil: four ways to arrive. */
+.page-enter[data-enter="ayanokoji"] {
+  animation: arrive-snap 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.page-enter[data-enter="megumi"] {
+  animation: arrive-rise 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.page-enter[data-enter="aizen"] {
+  animation: arrive-fade 1.1s cubic-bezier(0.33, 0.15, 0.15, 1) both;
+}
+.page-enter[data-enter="maki"] {
+  animation: arrive-cut 0.3s cubic-bezier(0.85, 0, 0.15, 1) both;
+}
+@keyframes arrive-snap {
+  from { opacity: 0; }
+  55% { opacity: 1; }
+  to { opacity: 1; }
+}
+@keyframes arrive-rise {
+  from { opacity: 0; }
+  60% { opacity: 0.9; }
+  to { opacity: 1; }
+}
+@keyframes arrive-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes arrive-cut {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#experience-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  background: #050505;
+  transition:
+    opacity 0.26s ease,
+    transform 0.5s var(--veil-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    clip-path 0.5s var(--veil-ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+#experience-veil[data-veil="ayanokoji"] {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#experience-veil[data-veil="ayanokoji"][data-active="true"] {
+  clip-path: inset(0 0 0 0);
+}
+#experience-veil[data-veil="megumi"] {
+  opacity: 1;
+  transform: translateY(100%);
+  transition: transform 0.52s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+#experience-veil[data-veil="megumi"][data-active="true"] {
+  transform: translateY(0);
+}
+#experience-veil[data-veil="aizen"] {
+  opacity: 1;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.58s cubic-bezier(0.33, 0.15, 0.15, 1);
+}
+#experience-veil[data-veil="aizen"][data-active="true"] {
+  clip-path: inset(0 0 0 0);
+}
+#experience-veil[data-veil="maki"] {
+  opacity: 1;
+  transform: translateX(105%) skewX(-10deg) scaleX(1.15);
+  transition: transform 0.4s cubic-bezier(0.85, 0, 0.15, 1);
+}
+#experience-veil[data-veil="maki"][data-active="true"] {
+  transform: translateX(0) skewX(-10deg) scaleX(1.15);
+}
+#experience-veil[data-veil="gateway"] {
+  opacity: 1;
+  transform: translateY(-100%);
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#experience-veil[data-veil="gateway"][data-active="true"] {
+  transform: translateY(0);
+}
+
+/* Reduced motion: no transforms, no clips, no forced exits. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  [data-theme] .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  a:active,
+  button:active,
+  [data-theme] .cta:active {
+    transform: none !important;
+  }
+  .art-frame img {
+    transform: none !important;
+    filter: none !important;
+  }
+  #experience-veil {
+    display: none;
+  }
+}
+html[data-motion="reduced"] .reveal,
+html[data-motion="reduced"] .art-frame img,
+html[data-motion="reduced"] .mask-inner,
+html[data-motion="reduced"] a:active,
+html[data-motion="reduced"] button:active {
+  opacity: 1;
+  transform: none !important;
+  clip-path: none !important;
+  filter: none !important;
+}
+html[data-motion="reduced"] #experience-veil {
+  display: none;
+}
+
+/* ---------- Section index: four navigation designs ---------- */
+
+/* Ayanokoji — left evidence rail; compact numbered chips on phones. */
+.scroll-index-rail {
+  position: fixed;
+  left: clamp(0.75rem, 2vw, 2rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+@media (min-width: 1024px) {
+  .scroll-index-rail {
+    display: flex;
+  }
+}
+.rail-cap {
+  font-family: var(--font-label-stack);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+.rail-track {
+  width: 1px;
+  height: 1.5rem;
+  margin-left: 0.45rem;
+  margin-bottom: 0.35rem;
+  background: linear-gradient(var(--accent), transparent);
+}
+.rail-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.25rem;
+  padding: 0.15rem 0.35rem;
+  font-family: var(--font-label-stack);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rail-num {
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease, transform 0.3s var(--ui-ease);
+}
+.rail-line {
+  display: block;
+  width: 16px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+  transition: width 0.4s var(--ui-ease), opacity 0.3s ease, background-color 0.3s ease;
+}
+.rail-label {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  margin-left: 0.4rem;
+  padding: 0.22rem 0.5rem;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  color: var(--fg);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-6px, -50%);
+  transition: transform 0.35s var(--ui-ease), opacity 0.3s ease;
+  pointer-events: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+}
+.rail-link:hover,
+.rail-link:focus-visible {
+  color: var(--fg);
+}
+.rail-link:hover .rail-line {
+  width: 30px;
+  opacity: 1;
+}
+.rail-link:hover .rail-label,
+.rail-link:focus-visible .rail-label,
+.rail-link.is-active .rail-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.rail-link.is-active {
+  color: var(--accent);
+}
+.rail-link.is-active .rail-line {
+  width: 46px;
+  background: var(--accent);
+  opacity: 1;
+}
+.rail-link.is-active .rail-num {
+  transform: translateX(2px);
+}
+.scroll-index-mobile {
+  position: fixed;
+  left: 0.65rem;
+  top: 0.65rem;
+  z-index: 40;
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+@media (min-width: 1024px) {
+  .scroll-index-mobile {
+    display: none;
+  }
+}
+.mobile-chip {
+  display: grid;
+  place-items: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  font-family: var(--font-label-stack);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border: 1px solid transparent;
+}
+.mobile-chip:hover {
+  color: var(--fg);
+  border-color: var(--line);
+}
+.mobile-chip.is-active {
+  background: var(--strong);
+  color: var(--on-strong);
+}
+
+/* Megumi — floating glass pill with a lit active stone. */
+.scroll-index-pill {
+  position: fixed;
+  right: 4rem;
+  top: 0.8rem;
+  z-index: 40;
+  display: flex;
+  gap: 0.15rem;
+  max-width: calc(100vw - 5rem);
+  padding: 0.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.scroll-index-pill::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 640px) {
+  .scroll-index-pill {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+}
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.pill-mark {
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+.pill-link:hover,
+.pill-link:focus-visible {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  transform: translateY(-1px);
+}
+.pill-link.is-active {
+  color: var(--bg);
+  background: var(--accent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Aizen — a thin editorial bar that stays at the top. */
+.scroll-index-hairline {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.hairline-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.65rem 4.5rem 0.65rem 1.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hairline-inner::-webkit-scrollbar {
+  display: none;
+}
+.hairline-brand {
+  font-family: var(--font-display-stack);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.hairline-links {
+  display: flex;
+  gap: 1.5rem;
+}
+.hairline-link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  white-space: nowrap;
+  font-family: var(--font-display-stack);
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+.hairline-mark {
+  font-family: var(--font-label-stack);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hairline-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.15rem;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.45s var(--ui-ease);
+}
+.hairline-link:hover,
+.hairline-link:focus-visible {
+  color: var(--fg);
+  letter-spacing: 0.02em;
+}
+.hairline-link:hover::after,
+.hairline-link:focus-visible::after,
+.hairline-link.is-active::after {
+  transform: scaleX(1);
+}
+.hairline-link.is-active {
+  color: var(--accent);
+}
+
+/* Maki — slanted vertical edge tabs. */
+.scroll-index-edge {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.edge-link {
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 5.25rem;
+  min-width: 2rem;
+  padding: 0.55rem 0.35rem;
+  border: 1px solid var(--line);
+  border-right: 0;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-label-stack);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.edge-mark {
+  color: var(--accent);
+}
+.edge-link:hover,
+.edge-link:focus-visible {
+  color: var(--fg);
+  background: var(--panel);
+  transform: translateX(-5px);
+}
+.edge-link.is-active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  transform: translateX(-8px);
+}
+.edge-link.is-active .edge-mark {
+  color: var(--bg);
+}
+
+/* ---------- Ayanokoji dossier rows ---------- */
+.dossier-row {
+  position: relative;
+  isolation: isolate;
+}
+.dossier-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -1rem;
+  z-index: -1;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 72%);
+  border-left: 2px solid var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.dossier-row:hover::before,
+.dossier-row:focus-within::before {
+  transform: scaleX(1);
+}
+.dossier-num {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dossier-row:hover .dossier-num,
+.dossier-row:focus-within .dossier-num {
+  transform: translateX(6px);
+}
+.dossier-row h3 {
+  transition: letter-spacing 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+.dossier-row:hover h3,
+.dossier-row:focus-within h3 {
+  letter-spacing: 0.015em;
+}
+.dossier-row:hover .dossier-chip,
+.dossier-row:focus-within .dossier-chip {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--fg);
+}
+.dossier-chip {
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+/* ---------- Aizen editorial project index ---------- */
+.editorial-index {
+  position: relative;
+}
+.editorial-row {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.editorial-toggle {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 1.25rem;
+  width: 100%;
+  padding: 1.7rem 0.25rem;
+  text-align: left;
+  color: var(--fg);
+}
+.editorial-num {
+  font-family: var(--font-label-stack);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.5s cubic-bezier(0.33, 0.15, 0.15, 1);
+}
+.editorial-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+  min-width: 0;
+}
+.editorial-title {
+  font-family: var(--font-display-stack);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  transition: transform 0.55s cubic-bezier(0.33, 0.15, 0.15, 1), color 0.35s ease;
+}
+.editorial-status {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.editorial-plus {
+  position: relative;
+  align-self: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  transition: transform 0.5s cubic-bezier(0.33, 0.15, 0.15, 1);
+}
+.editorial-plus span {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  background: var(--muted);
+  transition: background-color 0.3s ease;
+}
+.editorial-plus span:last-child {
+  transform: rotate(90deg);
+}
+.editorial-toggle:hover .editorial-title,
+.editorial-toggle:focus-visible .editorial-title,
+.editorial-row[data-open="true"] .editorial-title {
+  transform: translateX(10px);
+  color: var(--accent);
+}
+.editorial-toggle:hover .editorial-num,
+.editorial-toggle:focus-visible .editorial-num {
+  transform: translateY(-3px);
+}
+.editorial-toggle:hover .editorial-plus span,
+.editorial-toggle:focus-visible .editorial-plus span {
+  background: var(--accent);
+}
+.editorial-row[data-open="true"] .editorial-plus {
+  transform: rotate(45deg);
+}
+.editorial-row[data-open="true"] .editorial-plus span {
+  background: var(--accent);
+}
+.editorial-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.6s cubic-bezier(0.33, 0.15, 0.15, 1),
+    opacity 0.45s ease;
+}
+.editorial-details > div {
+  overflow: hidden;
+}
+.editorial-row[data-open="true"] .editorial-details {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.editorial-body {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0 0.25rem 2rem calc(2.25rem + 1.25rem);
+}
+@media (min-width: 640px) {
+  .editorial-body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: 2.5rem;
+  }
+}
+.editorial-copy p {
+  max-width: 58ch;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--fg) 90%, transparent);
+}
+.editorial-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin-top: 1.1rem;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.editorial-stack li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.editorial-stack li + li::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.editorial-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.editorial-inline-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+@media (hover: hover) and (pointer: fine) {
+  .editorial-inline-img {
+    display: none;
+  }
+}
+.editorial-preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  width: 300px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 30px 80px rgba(14, 27, 51, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.4s ease,
+    box-shadow 0.4s ease;
+  will-change: transform;
+}
+.editorial-preview[data-visible="true"] {
+  opacity: 1;
+}
+.editorial-preview img {
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.9s cubic-bezier(0.33, 0.15, 0.15, 1);
+}
+.editorial-preview[data-visible="true"] img {
+  transform: scale(1.04);
+}
+.editorial-preview-cap {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.75rem;
+  font-family: var(--font-display-stack);
+  font-size: 1rem;
+  font-style: italic;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Megumi depth cards ---------- */
+.depth-card {
+  position: relative;
+  isolation: isolate;
+}
+.depth-card::before,
+.depth-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 68%, transparent);
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.4s ease;
+  pointer-events: none;
+}
+.depth-card::before {
+  transform: translate(12px, 12px);
+  opacity: 0.7;
+}
+.depth-card::after {
+  transform: translate(23px, 23px);
+  opacity: 0.35;
+}
+.depth-card:hover::before,
+.depth-card:focus-within::before {
+  transform: translate(18px, 18px) rotate(1.2deg);
+  opacity: 1;
+}
+.depth-card:hover::after,
+.depth-card:focus-within::after {
+  transform: translate(34px, 34px) rotate(2.2deg);
+  opacity: 0.6;
+}
+.depth-card article {
+  border-radius: 26px;
+  transition: box-shadow 0.55s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.4s ease;
+}
+.depth-card:hover article,
+.depth-card:focus-within article {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 26px 70px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.depth-card .depth-media img {
+  transition: transform 1s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.6s ease;
+}
+.depth-card:hover .depth-media img {
+  transform: scale(1.06);
+  filter: brightness(1.1);
+}
+.depth-card .depth-title {
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), color 0.35s ease;
+}
+.depth-card:hover .depth-title {
+  transform: translateY(-2px);
+  color: var(--accent);
+}
+.depth-pill {
+  border-radius: 999px;
+}
+.depth-card .inline-link {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  text-decoration: none;
+}
+.depth-card .inline-link:hover,
+.depth-card .inline-link:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--fg);
+}
+
+/* ---------- Maki poster cards ---------- */
+.poster-card {
+  transition:
+    transform 0.35s cubic-bezier(0.85, 0, 0.15, 1),
+    box-shadow 0.35s cubic-bezier(0.85, 0, 0.15, 1),
+    border-color 0.3s ease;
+}
+.poster-card:hover,
+.poster-card:focus-within {
+  transform: translate(-6px, -6px);
+  box-shadow: 8px 8px 0 var(--accent);
+  border-color: var(--accent);
+}
+.poster-media::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.85, 0, 0.15, 1);
+}
+.poster-card:hover .poster-media::after,
+.poster-card:focus-within .poster-media::after {
+  transform: scaleX(1);
+}
+.poster-media img {
+  transition:
+    transform 0.8s cubic-bezier(0.85, 0, 0.15, 1),
+    filter 0.5s ease;
+  filter: saturate(0.9) contrast(1.05);
+}
+.poster-card:hover .poster-media img,
+.poster-card:focus-within .poster-media img {
+  transform: scale(1.07) rotate(-0.6deg);
+  filter: saturate(1.15) contrast(1.1);
+}
+.poster-title {
+  transition: transform 0.35s cubic-bezier(0.85, 0, 0.15, 1), color 0.3s ease;
+}
+.poster-card:hover .poster-title,
+.poster-card:focus-within .poster-title {
+  transform: translateX(6px);
+  color: var(--accent);
+}
+.poster-num {
+  transition: transform 0.4s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.3s ease;
+}
+.poster-card:hover .poster-num,
+.poster-card:focus-within .poster-num {
+  transform: translateY(-4px);
+  opacity: 1;
+}
+.poster-status {
+  transition: transform 0.3s cubic-bezier(0.85, 0, 0.15, 1);
+}
+.poster-card:hover .poster-status,
+.poster-card:focus-within .poster-status {
+  transform: skewX(-6deg) translateX(2px);
+}
+.skill-row {
+  transition:
+    transform 0.3s cubic-bezier(0.85, 0, 0.15, 1),
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.skill-row:hover {
+  transform: translateX(8px);
+  color: var(--accent);
+}
+.skill-row:hover .skill-mark {
+  background: var(--accent);
+  color: var(--bg);
+}
+.skill-mark {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ---------- Switcher: same function, four costumes ---------- */
+.switcher {
+  transition:
+    box-shadow 0.4s var(--ui-ease, var(--ease)),
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+.switcher-link {
+  position: relative;
+  overflow: hidden;
+}
+.switcher-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.3s var(--ui-ease, var(--ease));
+}
+.switcher-link:hover::after {
+  transform: scaleX(1);
+}
+
+[data-theme="ayanokoji"].switcher {
+  border-radius: 0;
+  border-top: 2px solid var(--accent);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.4);
+}
+[data-theme="ayanokoji"] .switcher-link:not([aria-current="page"]):hover {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  letter-spacing: 0.04em;
+}
+[data-theme="ayanokoji"] .switcher-link[aria-current="page"] {
+  letter-spacing: 0.04em;
+}
+
+[data-theme="megumi"].switcher {
+  border-radius: 999px;
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35), 0 0 30px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+[data-theme="megumi"] .switcher-link {
+  border-radius: 999px;
+}
+[data-theme="megumi"] .switcher-link::after {
+  display: none;
+}
+[data-theme="megumi"] .switcher-link:not([aria-current="page"]):hover {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  transform: translateY(-1px);
+}
+[data-theme="megumi"] .switcher-link[aria-current="page"] {
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+[data-theme="aizen"].switcher {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  box-shadow: 0 10px 34px rgba(14, 27, 51, 0.12);
+}
+[data-theme="aizen"] .switcher-link {
+  font-family: var(--font-display-stack);
+  font-size: 0.95rem;
+}
+[data-theme="aizen"] .switcher-link[aria-current="page"] {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+[data-theme="aizen"] .switcher-link:not([aria-current="page"]):hover {
+  color: var(--fg);
+  letter-spacing: 0.02em;
+}
+
+[data-theme="maki"].switcher {
+  border-radius: 0;
+  transform: skewX(-6deg);
+  border: 2px solid var(--accent);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--accent) 55%, transparent);
+}
+[data-theme="maki"] .switcher-link {
+  transform: skewX(6deg);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+[data-theme="maki"] .switcher-link[aria-current="page"] {
+  background: var(--accent);
+  color: var(--bg);
+}
+[data-theme="maki"] .switcher-link::after {
+  display: none;
+}
+[data-theme="maki"] .switcher-link:not([aria-current="page"]):hover {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--fg);
+}
+
+/* ---------- Settings: animated open and close ---------- */
+.settings-panel {
+  transform-origin: top right;
+  transition:
+    opacity 0.24s ease,
+    transform 0.32s var(--ui-ease, var(--ease)),
+    visibility 0s linear 0.3s;
+}
+.settings-panel[data-open="false"] {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.96);
+  visibility: hidden;
+  pointer-events: none;
+}
+.settings-panel[data-open="true"] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.settings-panel fieldset {
+  transition: opacity 0.35s ease var(--d, 0ms), transform 0.4s var(--ui-ease, var(--ease)) var(--d, 0ms);
+}
+.settings-panel[data-open="false"] fieldset {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.settings-trigger svg {
+  transition: transform 0.45s var(--ui-ease, var(--ease));
+}
+.settings-trigger[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.settings-option {
+  position: relative;
+  overflow: hidden;
+  min-height: 2.5rem;
+}
+.settings-option[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+[data-theme="megumi"] .settings-trigger {
+  border-radius: 999px;
+}
+[data-theme="megumi"] .settings-option,
+[data-theme="megumi"] .settings-panel {
+  border-radius: 18px;
+}
+[data-theme="aizen"] .settings-trigger {
+  border-radius: 999px;
+}
+[data-theme="maki"] .settings-trigger {
+  transform: skewX(-5deg);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 50%, transparent);
+}
+[data-theme="maki"] .settings-trigger:active {
+  transform: skewX(-5deg) translateY(2px) scale(0.97);
+}
+[data-theme="maki"] .settings-trigger svg {
+  transform: skewX(5deg);
+}
+[data-theme="maki"] .settings-trigger[aria-expanded="true"] svg {
+  transform: skewX(5deg) rotate(90deg);
+}
+
+/* ---------- Gateway slivers ---------- */
+.gateway-panel {
+  animation: gateway-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes gateway-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.gateway-panel .gateway-title {
+  transition: transform 0.55s var(--ui-ease, var(--ease)), letter-spacing 0.45s var(--ui-ease, var(--ease));
+}
+.gateway-panel .gateway-arrow {
+  display: inline-block;
+  margin-left: 0.45rem;
+  transition: transform 0.4s var(--ui-ease, var(--ease));
+}
+.gateway-panel .gateway-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.gateway-panel .gateway-img {
+  transition: opacity 0.7s ease, transform 0.9s var(--ui-ease, var(--ease)), filter 0.7s ease;
+}
+.gateway-panel:hover .gateway-img,
+.gateway-panel:focus-within .gateway-img {
+  transform: scale(1.06);
+}
+.gateway-panel:hover .gateway-title,
+.gateway-panel:focus-within .gateway-title {
+  transform: translateX(8px);
+}
+.gateway-panel:hover .gateway-arrow,
+.gateway-panel:focus-within .gateway-arrow {
+  transform: translateX(5px);
+}
+.gateway-panel[data-theme="ayanokoji"]:hover .gateway-title {
+  letter-spacing: 0.02em;
+}
+.gateway-panel[data-theme="megumi"]:hover .gateway-img {
+  filter: brightness(1.12);
+}
+.gateway-panel[data-theme="aizen"]:hover .gateway-title {
+  font-style: italic;
+}
+.gateway-panel[data-theme="maki"]:hover .gateway-title {
+  transform: translateX(8px) skewX(-4deg);
+}
+
+/* ---------- QA fixes: active press feedback and touch targets ---------- */
+
+/* Hover transforms must not cancel the press state. */
+.scroll-index-pill .pill-link:active {
+  transform: translateY(0) scale(0.95);
+}
+.scroll-index-edge .edge-link:active {
+  transform: translateX(-4px) scale(0.97);
+}
+.scroll-index-hairline .hairline-link:active {
+  opacity: 0.7;
+}
+.scroll-index-rail .rail-link:active {
+  opacity: 0.75;
+}
+[data-theme="megumi"] .switcher .switcher-link:not([aria-current="page"]):active {
+  transform: translateY(0) scale(0.95);
+}
+[data-theme="maki"] .switcher .switcher-link:active {
+  transform: skewX(6deg) translateY(1px) scale(0.95);
+}
+.switcher .switcher-link:active {
+  opacity: 0.8;
+}
+.poster-card:active {
+  transform: translate(-3px, -3px);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+.depth-card:active article {
+  box-shadow: 0 12px 34px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.editorial-toggle:active .editorial-title {
+  opacity: 0.7;
+}
+
+/* Touch-sized controls on coarse pointers. */
+@media (pointer: coarse) {
+  .mobile-chip {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+  .rail-link {
+    min-height: 2.75rem;
+  }
+  .pill-link {
+    min-height: 2.75rem;
+  }
+  .hairline-link {
+    min-height: 2.75rem;
+    padding-inline: 0.15rem;
+  }
+  .edge-link {
+    min-width: 2.5rem;
+  }
+  .settings-option {
+    min-height: 2.75rem;
+  }
+  .settings-panel {
+    padding: 1.1rem;
+  }
+  .inline-link {
+    min-height: 2.75rem;
+  }
+  .depth-card .inline-link {
+    padding-block: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-index-pill .pill-link:active,
+  .scroll-index-edge .edge-link:active,
+  [data-theme="megumi"] .switcher .switcher-link:not([aria-current="page"]):active,
+  [data-theme="maki"] .switcher .switcher-link:active,
+  .poster-card:active {
+    transform: none !important;
+  }
+}
+html[data-motion="reduced"] .scroll-index-pill .pill-link:active,
+html[data-motion="reduced"] .scroll-index-edge .edge-link:active,
+html[data-motion="reduced"] [data-theme="megumi"] .switcher .switcher-link:not([aria-current="page"]):active,
+html[data-motion="reduced"] [data-theme="maki"] .switcher .switcher-link:active,
+html[data-motion="reduced"] .poster-card:active {
+  transform: none !important;
+}
+
+/* ==========================================================================
+   Development approach: four separate presentations
+   ========================================================================== */
+
+/* ---------- Ayanokoji: working protocol, active directive panel + file list ---------- */
+.method-panel {
+  overflow: visible;
+}
+.method-swap {
+  animation: method-swap 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes method-swap {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.method-index {
+  margin-top: 1.6rem;
+  font-size: clamp(5rem, 8vw, 7rem);
+}
+.method-practices {
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--fg) 88%, transparent);
+}
+.method-practices li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+.method-practices li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+}
+.method-ticks {
+  display: flex;
+  gap: 0.35rem;
+}
+.method-ticks span {
+  flex: 1;
+  height: 4px;
+  background: var(--line);
+  transition: background-color 0.3s ease;
+}
+.method-ticks span[data-on="true"] {
+  background: var(--accent);
+}
+.method-row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.15rem 0.5rem;
+}
+.method-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.25rem;
+  z-index: -1;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 72%);
+  border-left: 2px solid var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.method-row:hover::before,
+.method-row:focus-visible::before,
+.method-row[aria-pressed="true"]::before {
+  transform: scaleX(1);
+}
+.method-row-num {
+  width: 2.15rem;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.method-row:hover .method-row-num,
+.method-row:focus-visible .method-row-num,
+.method-row[aria-pressed="true"] .method-row-num {
+  transform: translateX(6px);
+}
+.method-row-title {
+  transition: color 0.3s ease, letter-spacing 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.method-row:hover .method-row-title,
+.method-row:focus-visible .method-row-title,
+.method-row[aria-pressed="true"] .method-row-title {
+  color: var(--accent);
+  letter-spacing: 0.015em;
+}
+.method-row-state {
+  transition: color 0.3s ease;
+}
+.method-row[aria-pressed="true"] .method-row-state {
+  color: var(--accent);
+}
+.method-row:active {
+  transform: translateX(2px) scale(0.998);
+}
+.method-inline {
+  display: none;
+  padding: 0 0.5rem 1.25rem 3.15rem;
+}
+.method-inline.is-open {
+  display: block;
+}
+@media (max-width: 639px) {
+  .method-row-state {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .method-inline {
+    display: none !important;
+  }
+}
+
+/* ---------- Megumi: stacked shadow panels ---------- */
+.approach-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.approach-stack-item {
+  position: sticky;
+  top: var(--stack-top, 5.25rem);
+  padding-right: 1.5rem;
+  padding-bottom: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .approach-stack-item {
+    top: var(--stack-top-lg, 4.75rem);
+  }
+}
+.approach-slab {
+  position: relative;
+}
+.approach-slab::before,
+.approach-slab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 86%, transparent);
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.4s ease;
+  pointer-events: none;
+}
+.approach-slab::before {
+  transform: translate(11px, 11px);
+  opacity: 0.65;
+}
+.approach-slab::after {
+  transform: translate(22px, 22px);
+  opacity: 0.35;
+}
+.approach-slab:hover::before {
+  transform: translate(16px, 16px) rotate(1.2deg);
+  opacity: 1;
+}
+.approach-slab:hover::after {
+  transform: translate(30px, 30px) rotate(2.2deg);
+  opacity: 0.6;
+}
+.approach-slab-card {
+  position: relative;
+  z-index: 1;
+  transition: box-shadow 0.55s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.4s ease;
+}
+.approach-slab:hover .approach-slab-card {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 26px 70px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.approach-slab-num {
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), color 0.35s ease;
+}
+.approach-slab:hover .approach-slab-num {
+  transform: translateY(-3px) scale(1.04);
+}
+.approach-slab-title {
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), color 0.35s ease;
+}
+.approach-slab:hover .approach-slab-title {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+.approach-slab-practices {
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--fg) 86%, transparent);
+}
+.approach-slab-practices li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+.approach-slab-practices li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* ---------- Aizen: six-chapter essay with margin contents ---------- */
+.essay-progress {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  background: var(--line);
+}
+.essay-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.33, 0.15, 0.15, 1);
+}
+.essay-contents-label {
+  line-height: 1.2;
+}
+.essay-contents {
+  display: flex;
+  flex-direction: column;
+}
+.essay-toc-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0 0.5rem 1rem;
+  border-left: 1px solid var(--line);
+  font-family: var(--font-display-stack);
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: var(--muted);
+  transition:
+    color 0.35s ease,
+    border-color 0.4s cubic-bezier(0.33, 0.15, 0.15, 1),
+    padding-left 0.4s cubic-bezier(0.33, 0.15, 0.15, 1);
+}
+.essay-toc-link:hover,
+.essay-toc-link:focus-visible {
+  color: var(--fg);
+}
+.essay-toc-link.is-active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  padding-left: 1.35rem;
+}
+.essay-toc-num {
+  font-family: var(--font-label-stack);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.essay-toc-link.is-active .essay-toc-num {
+  color: var(--accent);
+}
+.essay-step {
+  scroll-margin-top: 5.5rem;
+  border-top: 1px solid var(--line);
+  padding: 2rem 0 2.25rem;
+  transition: border-color 0.5s ease;
+}
+.essay-step.is-active {
+  border-top-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+.essay-step-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+.essay-num {
+  min-width: 1.5em;
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  color: var(--muted);
+  transition: color 0.4s ease, transform 0.5s cubic-bezier(0.33, 0.15, 0.15, 1);
+}
+.essay-step.is-active .essay-num {
+  color: var(--accent);
+}
+.essay-step:hover .essay-num,
+.essay-step:focus-within .essay-num {
+  transform: translateX(6px);
+}
+.essay-title {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  transition: color 0.35s ease, letter-spacing 0.5s cubic-bezier(0.33, 0.15, 0.15, 1);
+}
+.essay-step.is-active .essay-title,
+.essay-step:hover .essay-title {
+  color: var(--accent);
+}
+.essay-step:hover .essay-title {
+  letter-spacing: 0.005em;
+}
+.essay-lede {
+  margin-top: 1rem;
+  max-width: 60ch;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--fg) 90%, transparent);
+}
+.essay-notes {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 62ch;
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--muted);
+  transition: color 0.4s ease;
+}
+.essay-step:hover .essay-notes,
+.essay-step.is-active .essay-notes {
+  color: color-mix(in srgb, var(--fg) 82%, transparent);
+}
+.essay-notes li {
+  display: flex;
+  gap: 0.75rem;
+}
+.essay-notes li::before {
+  content: "—";
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+/* ---------- Maki: horizontal slanted process posters ---------- */
+.maki-track {
+  padding-left: 1.25rem;
+  padding-right: 3rem;
+  padding-top: 0.75rem;
+  scroll-padding-left: 1.25rem;
+  scroll-padding-right: 3rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--strong) transparent;
+  overscroll-behavior-x: contain;
+}
+@media (min-width: 640px) {
+  .maki-track {
+    padding-left: 2.5rem;
+    padding-right: 3rem;
+    scroll-padding-left: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .maki-track {
+    padding-left: 6vw;
+    padding-right: 6vw;
+    scroll-padding-left: 6vw;
+    scroll-padding-right: 6vw;
+  }
+}
+.maki-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font-size: 1.15rem;
+  line-height: 1;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.3s cubic-bezier(0.85, 0, 0.15, 1);
+}
+.maki-arrow:hover:not(:disabled),
+.maki-arrow:focus-visible:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.maki-arrow:active:not(:disabled) {
+  transform: translateY(1px) scale(0.95);
+}
+.maki-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.maki-counter {
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+.maki-progress {
+  display: flex;
+  gap: 3px;
+}
+.maki-progress span {
+  width: 14px;
+  height: 6px;
+  background: var(--line);
+  transform: skewX(-12deg);
+  transition: background-color 0.25s ease;
+}
+.maki-progress span[data-on="true"] {
+  background: var(--accent);
+}
+.maki-step {
+  padding: 1.35rem;
+  transition:
+    transform 0.32s cubic-bezier(0.85, 0, 0.15, 1),
+    box-shadow 0.32s cubic-bezier(0.85, 0, 0.15, 1),
+    border-color 0.3s ease;
+}
+@media (min-width: 640px) {
+  .maki-step {
+    padding: 1.75rem;
+  }
+}
+.maki-step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 38%;
+  height: 6px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.85, 0, 0.15, 1);
+}
+.maki-step:hover::before,
+.maki-step:focus-within::before {
+  transform: scaleX(1);
+}
+.maki-step:hover,
+.maki-step:focus-within {
+  transform: translate(-5px, -5px) skewX(-1deg);
+  box-shadow: 8px 8px 0 var(--accent);
+  border-color: var(--accent);
+}
+.maki-step-num {
+  color: var(--fg);
+  transition: color 0.3s ease, transform 0.35s cubic-bezier(0.85, 0, 0.15, 1);
+}
+.maki-step:hover .maki-step-num,
+.maki-step:focus-within .maki-step-num {
+  color: var(--accent);
+  transform: translateX(4px) skewX(-4deg);
+}
+.maki-step-tag {
+  white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.maki-step:hover .maki-step-tag,
+.maki-step:focus-within .maki-step-tag {
+  background: var(--accent);
+  color: var(--bg);
+}
+.maki-step-title {
+  transition: color 0.3s ease, transform 0.3s cubic-bezier(0.85, 0, 0.15, 1);
+}
+.maki-step:hover .maki-step-title,
+.maki-step:focus-within .maki-step-title {
+  color: var(--accent);
+  transform: translateX(6px) skewX(-1.5deg);
+}
+.maki-step-practices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+  border-top: 2px solid var(--line);
+  padding-top: 1.25rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--fg) 88%, transparent);
+}
+.maki-step-practices li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+.maki-step-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.65rem;
+  height: 1.4rem;
+  margin-top: 0.1rem;
+  border: 1px solid var(--line);
+  font-family: var(--font-label-stack);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.maki-step:hover .maki-step-mark,
+.maki-step:focus-within .maki-step-mark {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .method-swap {
+    animation: none !important;
+  }
+  .maki-step:hover,
+  .maki-step:focus-within {
+    transform: none;
+  }
+}
+html[data-motion="reduced"] .method-swap {
+  animation: none !important;
+}
+html[data-motion="reduced"] .maki-step:hover,
+html[data-motion="reduced"] .maki-step:focus-within {
+  transform: none;
 }

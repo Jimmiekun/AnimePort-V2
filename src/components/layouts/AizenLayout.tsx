@@ -2,11 +2,12 @@ import Image from "next/image";
 import { artwork } from "@/content/artwork";
 import { contactLinks, futureProject, profile, projects } from "@/content/portfolio";
 import { themes } from "@/content/themes";
-import { HorizontalTrack } from "@/components/shared/HorizontalTrack";
+import { AizenApproach } from "@/components/approach/AizenApproach";
+import { EditorialProjects } from "@/components/shared/EditorialProjects";
 import { ImageText, MaskedHeading } from "@/components/shared/MaskedHeading";
 import { PortraitStage } from "@/components/shared/PortraitStage";
-import { FutureCard, ProjectCard } from "@/components/shared/ProjectCard";
 import { Reveal } from "@/components/shared/Reveal";
+import { ScrollIndex } from "@/components/shared/ScrollIndex";
 import { ThemeScope } from "@/components/shared/ThemeScope";
 
 const ART = artwork.aizen;
@@ -17,8 +18,19 @@ const PAD = "px-5 sm:px-10 lg:px-[6vw]";
 export function AizenLayout() {
   return (
     <ThemeScope theme={themes.aizen} page className="relative">
+      <ScrollIndex
+        variant="hairline"
+        ariaLabel="Sections"
+        items={[
+          { id: "approach", label: "Approach", index: "01" },
+          { id: "profile", label: "About", index: "02" },
+          { id: "projects", label: "Work", index: "03" },
+          { id: "contact", label: "Contact", index: "04" },
+        ]}
+      />
       <main id="content">
         <Hero />
+        <AizenApproach />
         <Profile />
         <Projects />
         <Contact />
@@ -98,11 +110,11 @@ function Hero() {
           </dl>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#projects" className="bg-strong px-6 py-3 font-semibold text-on-strong transition-opacity hover:opacity-90">
-              View projects
+            <a href="#projects" className="cta cta-solid bg-strong px-6 py-3 font-semibold text-on-strong">
+              <span>View projects</span>
             </a>
-            <a href="#contact" className="border border-line px-6 py-3 font-semibold transition-colors hover:border-accent hover:text-accent">
-              Contact
+            <a href="#contact" className="cta cta-ghost border border-line px-6 py-3 font-semibold">
+              <span>Contact</span>
             </a>
           </div>
         </Reveal>
@@ -116,7 +128,7 @@ function Profile() {
     <section id="profile" className={`border-t border-line py-24 lg:py-36 ${PAD}`}>
       <div className="mx-auto grid max-w-[1300px] gap-16 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <Reveal className="mb-4 text-sm text-muted">01 — Background</Reveal>
+          <Reveal className="mb-4 text-sm text-muted">02 — Background</Reveal>
           <MaskedHeading
             effect="fade"
             lines={["About"]}
@@ -141,7 +153,7 @@ function Profile() {
         </div>
 
         <Reveal className="lg:col-span-5 lg:pt-10">
-          <figure className="brackets relative mx-auto aspect-square w-full max-w-[420px] lg:mr-0">
+          <figure className="brackets art-frame relative mx-auto aspect-square w-full max-w-[420px] lg:mr-0">
             <i />
             <i />
             <i />
@@ -163,7 +175,7 @@ function Profile() {
           </figure>
 
           <figure className="relative ml-auto mt-16 w-full max-w-[240px]">
-            <div className="relative aspect-4/3 overflow-hidden border border-line">
+            <div className="art-frame relative aspect-4/3 overflow-hidden border border-line">
               <Image
                 src={ART.extra.src}
                 alt="Sosuke Aizen with a butterfly over his face and violet light"
@@ -188,28 +200,30 @@ function Profile() {
 
 function Projects() {
   return (
-    <HorizontalTrack
-      id="projects"
-      label="Projects"
-      className="border-t border-line py-20 lg:py-0"
-      header={
-        <div className={`pb-8 lg:pb-6 ${PAD}`}>
+    <section id="projects" className={`border-t border-line py-20 lg:py-28 ${PAD}`}>
+      <div className="mx-auto max-w-[1300px]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <ImageText
             text="Projects"
             src={ART.text.src}
             position="50% 55%"
             tint="linear-gradient(180deg, rgba(24,52,112,.3), rgba(12,26,54,.38))"
-            className="font-display text-[clamp(2.75rem,15vw,7rem)] font-bold uppercase leading-[0.95] lg:text-[clamp(5rem,10vw,10rem)]"
+            className="font-display text-[clamp(2.75rem,15vw,7rem)] font-bold leading-[0.95] lg:text-[clamp(5rem,10vw,10rem)]"
           />
-          <p className="mt-3 max-w-[48ch] text-muted">Keep scrolling to move through the projects, or swipe on a touch screen.</p>
+          <p className="max-w-[38ch] pb-2 text-muted">
+            Open any entry to read the story. On a computer, point at a row to see its plate.
+          </p>
         </div>
-      }
-    >
-      {projects.map((p) => (
-        <ProjectCard key={p.id} project={p} />
-      ))}
-      {futureProject ? <FutureCard title={futureProject.title} text={futureProject.text} /> : null}
-    </HorizontalTrack>
+        <div className="border-t border-line">
+          <EditorialProjects projects={projects} />
+        </div>
+        {futureProject ? (
+          <p className="mt-8 text-muted">
+            <span className="font-display text-xl italic text-fg">{futureProject.title}</span> — {futureProject.text}
+          </p>
+        ) : null}
+      </div>
+    </section>
   );
 }
 
@@ -229,7 +243,7 @@ function Contact() {
                 href={l.href}
                 target={l.href.startsWith("http") ? "_blank" : undefined}
                 rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5 text-xl transition-colors hover:text-accent"
+                className="contact-link group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5 text-xl hover:text-accent"
               >
                 <span className="text-muted group-hover:text-accent">{l.label}</span>
                 <span className="break-all underline decoration-accent decoration-2 underline-offset-4">{l.handle}</span>
